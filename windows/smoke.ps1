@@ -10,8 +10,15 @@ try {
   $out=Join-Path $dir 'selftest.json'
   $test=Start-Process $exe -ArgumentList "--self-test `"$out`"" -Wait -PassThru
   if ($test.ExitCode -ne 0 -or !(Test-Path $out)) { throw 'Teste dos 12 motores falhou' }
-  $results=Get-Content $out -Raw | ConvertFrom-Json
+  $results=Get-Content $out -Raw -Encoding UTF8 | ConvertFrom-Json
   if (@($results.PSObject.Properties).Count -ne 12 -or @($results.PSObject.Properties | Where-Object {$_.Value -ne $true}).Count -ne 0) {throw 'Cenário divergente'}
+  $ui=Join-Path $dir 'ui-selftest.json'
+  $p=Start-Process $exe -ArgumentList "--ui-self-test `"$ui`"" -PassThru
+  if (!$p.WaitForExit(120000)) {$p.Kill();throw 'Autoteste gráfico excedeu limite'}
+  if ($p.ExitCode -ne 0 -or !(Test-Path $ui)) {throw 'Autoteste gráfico falhou'}
+  $r=Get-Content $ui -Raw -Encoding UTF8 | ConvertFrom-Json
+  if ($r.aulas -ne 12 -or !$r.abertura_operacional -or !$r.catalogo_isolado -or !$r.rascunho_e_resultado_preservados) {throw 'Regressão gráfica'}
+  Copy-Item $ui (Join-Path (Resolve-Path dist) 'windows-ui-selftest.json')
   # Janela real, sem navegador. CI pode precisar de sessão gráfica interativa.
   $gui=Start-Process $exe -PassThru
   try {
@@ -30,6 +37,7 @@ public static class WindowIcon {
   } finally { if(!$gui.HasExited){if(!$gui.CloseMainWindow()){ $gui.Kill() }; if(!$gui.WaitForExit(10000)){$gui.Kill()}} }
 } finally {
   $uninstall=Join-Path $dir 'unins000.exe'
+  if (!(Test-Path $uninstall)) {throw 'Desinstalador ausente'}
   if (Test-Path $uninstall) { $u=Start-Process $uninstall -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -PassThru -Wait; if ($u.ExitCode -ne 0) { throw 'Desinstalação falhou' } }
 }
 $hash=(Get-FileHash $setup -Algorithm SHA256).Hash.ToLower()
