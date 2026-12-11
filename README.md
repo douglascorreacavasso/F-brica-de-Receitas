@@ -12,17 +12,13 @@ A Fábrica de Receitas transforma exemplos, demonstrações, condições e depen
 
 A aplicação abre diretamente na oficina, em uma janela própria, com entrada de dados, seleção de motor, análise, evidências e catálogo. Os dois botões superiores **Como funciona?** e **Modo aula** são opcionais, e voltar preserva o trabalho em andamento. A página `index.html` é apenas o site público de apresentação e distribuição; não é a interface operacional.
 
-## Instale no seu computador
+## Distribuição bloqueada — homologação em andamento
 
-Abra a [página de apresentação](index.html) no GitHub Pages, que identifica Windows, Linux ou macOS. Ou escolha diretamente o arquivo na **raiz deste repositório** (no GitHub, use o botão Download raw file para arquivos binários):
+**Não instale os pacotes V35 para uso final.** Os arquivos anteriores permanecem no histórico e na raiz exclusivamente para auditoria. Windows e macOS ainda não foram homologados; Linux possui validação parcial. [Relatório de homologação](docs/VALIDACAO.md). [English](README.en.md).
 
-| Sistema | Instalador disponível na raiz | Como abrir |
-|---|---|---|
-| Windows 10/11 x64 | [FabricaReceitas-Setup-Windows-x64.exe](FabricaReceitas-Setup-Windows-x64.exe) | Clique duas vezes; autorize a instalação. |
-| Linux desktop | [FabricaReceitas-Setup-Linux.sh](FabricaReceitas-Setup-Linux.sh) | Abra um terminal na pasta e execute `sh FabricaReceitas-Setup-Linux.sh`. |
-| macOS Intel / Apple Silicon | [FabricaReceitas-Setup-macOS.zip](FabricaReceitas-Setup-macOS.zip) | Extraia e abra `Instalar Fabrica de Receitas.command`. |
+## Instalação anterior (referência técnica; não aprovada)
 
-Os instaladores verificam Python ≥3.10, Tcl/Tk, SQLite e JSON. Se faltarem, provisionam o runtime via fonte oficial (Windows/macOS, com SHA-256 fixado) ou gerenciador da distribuição (Linux). A primeira instalação pode precisar de conexão e autorização administrativa. JSON é parte da biblioteca padrão, não um programa a instalar. Os 12 motores operacionais não precisam de NumPy; o acervo experimental preservado e testes têm dependências próprias. Após a instalação o uso é offline. Não há assinatura digital do projeto nesta entrega.
+A [página de apresentação](index.html) identifica a plataforma sem oferecer download de candidatos reprovados. Os instaladores históricos verificam Python ≥3.10, Tcl/Tk, SQLite e JSON. Se faltarem, provisionam o runtime via fonte oficial (Windows/macOS, com SHA-256 fixado) ou gerenciador da distribuição (Linux). A primeira instalação pode precisar de conexão e autorização administrativa. JSON é parte da biblioteca padrão, não um programa a instalar. Os 12 motores operacionais não precisam de NumPy; o acervo experimental preservado e testes têm dependências próprias. Após a instalação o uso é offline. Não há assinatura digital do projeto nesta entrega.
 
 A automação em `.github/workflows/distribuicao.yml` está preparada para gerar, testar e publicar instaladores nativos com Python/Tk incorporados (Windows `.exe`, Linux `.deb`, macOS `.pkg` por arquitetura). Esses pacotes ainda não foram produzidos nesta sessão; as três opções acima são instaladores de provisionamento já incluídos, não builds autônomos homologados.
 
@@ -49,7 +45,7 @@ Todos usam dados estruturados. Os modos avançados ainda exigem JSON para dados 
 
 ## Comece a testar
 
-1. Instale pelo arquivo de seu sistema.
+1. Somente em ambiente de desenvolvimento ou homologação, execute uma versão candidata validada para o seu sistema.
 2. Abra o aplicativo e escolha um dos motores. Para o primeiro, experimente `banana => ANANAB`, `cadeira => ARIEDAC` e mais pares distintos.
 3. Clique em **Gerar receita**, verifique evidências e salve apenas se desejar. Use o botão **Como funciona?** para instruções.
 4. Use **Modo aula** para executar os 12 cenários reais e exportar relatório de beta tester. As aulas não gravam automaticamente no catálogo.
