@@ -37,7 +37,40 @@ def run_ui(App,tk):
      app.go('oficina');root.update();assert app.result==result and app.save_btn.cget('state')=='disabled'
      app.input.insert('end','\nnovo => OVON');root.update();assert app.result is None and app.save_btn.cget('state')=='disabled'
      draft=app.input.get('1.0','end-1c');app.lesson_button.invoke();root.update();app.back_button.invoke();root.update();assert app.input.get('1.0','end-1c')==draft and app.result is None
-     root.geometry('1360x820');root.update();assert app.body.winfo_width()>880
-     root.geometry('900x650');root.update();assert app.body.winfo_width()>0 and app.run_btn.winfo_exists()
+     # Native window managers can clamp or asynchronously apply requests. Test
+     # actual allocated pixels, panel arrangement and accessible controls.
+     from desktop import fitted_size
+     def settle():
+      previous=None;stable=0;start=time.monotonic()
+      while time.monotonic()-start<5:
+       root.update_idletasks();root.update();time.sleep(.05)
+       now=(root.winfo_width(),root.winfo_height(),app.canvas.winfo_width(),app.body.winfo_width())
+       stable=stable+1 if now==previous else 0;previous=now
+       if stable>=5 and time.monotonic()-start>=.6:return
+      raise AssertionError(f'Window layout did not settle: {previous}')
+     def visible_inside(widget,parent):
+      assert widget.winfo_ismapped(),f'Hidden control: {widget}'
+      x=widget.winfo_rootx()-parent.winfo_rootx();y=widget.winfo_rooty()-parent.winfo_rooty()
+      assert x>=-2 and y>=-2 and x+widget.winfo_width()<=parent.winfo_width()+2 and y+widget.winfo_height()<=parent.winfo_height()+2, f'Clipped control: {widget}, pos={(x,y)}, size={(widget.winfo_width(),widget.winfo_height())}, parent={(parent.winfo_width(),parent.winfo_height())}'
+      assert widget.winfo_width()>=min(widget.winfo_reqwidth(),parent.winfo_width()-12)-2,f'Compressed control: {widget}'
+     sizes=[]
+     for requested in ((1360,820),(900,650)):
+      width,height=fitted_size(root,*requested)
+      root.geometry(f'{width}x{height}');settle()
+      board=app.office_board;left,right=app.office_panels
+      assert app.canvas.winfo_width()>0 and abs(app.body.winfo_width()-app.canvas.winfo_width())<=2
+      assert board.winfo_width()>100 and app.run_btn.winfo_exists()
+      assert left.winfo_ismapped() and right.winfo_ismapped()
+      expected_wide=board.winfo_width()>=880
+      assert bool(board.wide)==expected_wide,(board.winfo_width(),board.wide)
+      assert int(right.grid_info()['row'])==(0 if expected_wide else 1)
+      assert int(right.grid_info()['column'])==(1 if expected_wide else 0)
+      for b in (app.guide_button,app.lesson_button):visible_inside(b,app.header)
+      sizes.append({'requested':list(requested),'fitted':[width,height],'actual':[root.winfo_width(),root.winfo_height()],'workspace':board.winfo_width(),'layout':'columns' if expected_wide else 'stacked'})
+      app.lesson_button.invoke();settle()
+      for b in (app.guide_button,app.lesson_button,app.back_button):visible_inside(b,app.header)
+      app.back_button.invoke();settle()
+      assert app.page=='oficina' and app.input.get('1.0','end-1c')==draft
+     print(f'QA geometry: screen={root.winfo_screenwidth()}x{root.winfo_screenheight()}, layouts={sizes}',flush=True)
      app.clear_input();root.update();assert app.input.get('1.0','end-1c')==''
-     root.destroy();return ({'abertura_operacional':True,'botoes_superiores':True,'aulas':12,'previsoes_corretas_e_incorretas':True,'catalogo_isolado':True,'rascunho_e_resultado_preservados':True,'retorno_catalogo':True,'salvamento_preservado':True,'invalidacao_apos_edicao':True,'janela_minima':'900x650','tooltips_controles':True})
+     root_minimum=root.minsize();root.destroy();return ({'abertura_operacional':True,'botoes_superiores':True,'aulas':12,'previsoes_corretas_e_incorretas':True,'catalogo_isolado':True,'rascunho_e_resultado_preservados':True,'retorno_catalogo':True,'salvamento_preservado':True,'invalidacao_apos_edicao':True,'janela_minima':list(root_minimum),'geometrias':sizes,'tooltips_controles':True})
