@@ -1,4 +1,6 @@
-# Instalação e verificação
+# Instalação e verificação — referência histórica V35
+
+> **BLOQUEADO:** estas instruções descrevem os instaladores anteriores e não autorizam sua utilização por usuários finais. A distribuição de instaladores autônomos depende de homologação nativa. Veja [RELEASE_HOLD.md](RELEASE_HOLD.md).
 
 Este projeto é um aplicativo de computador, não um site de processamento. No GitHub Pages, o botão Baixar identifica o sistema; no repositório, baixe o instalador da raiz. Não é preciso instalar Python manualmente em uma configuração suportada: os instaladores tentam provisionar o necessário.
 
