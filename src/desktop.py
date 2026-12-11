@@ -4,6 +4,7 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import ttk,filedialog,messagebox
 from desktop_core import ROOT,MODOS,AULAS,cenario,processar,verificar,resumo,catalogo
+from tooltips import attach,button_help
 BG='#15131d'; SIDE='#1b1825'; CARD='#211e2d'; INSET='#15131d'; TEXT='#f4f0fa'; MUTED='#bdb5cc'; GOLD='#e5c27d'; PURPLE='#ac91e5'; GREEN='#94d6b2'; RED='#ffafad'; LINE='#40364f'
 VERSION='35.0.0'
 
@@ -41,14 +42,14 @@ class App:
         self.guide_button=self.btn(top,'Como funciona?',lambda:self.go('aula'));self.guide_button.pack(side='right',padx=4,pady=8)
         self.back_button=self.btn(top,'Voltar ao programa',self.back_to_work,True)
         self.count=self.label(right,'',10,GOLD,True,bg=BG)
-        self.canvas=tk.Canvas(right,bg=BG,highlightthickness=0);sb=ttk.Scrollbar(right,orient='vertical',command=self.canvas.yview);sb.pack(side='right',fill='y');self.canvas.pack(fill='both',expand=True);self.canvas.configure(yscrollcommand=sb.set)
+        self.canvas=tk.Canvas(right,bg=BG,highlightthickness=0);sb=ttk.Scrollbar(right,orient='vertical',command=self.canvas.yview);sb.pack(side='right',fill='y');self.canvas.pack(fill='both',expand=True);self.canvas.configure(yscrollcommand=sb.set);attach(sb,'Role verticalmente a área de trabalho.')
         self.body=tk.Frame(self.canvas,bg=BG);self.win=self.canvas.create_window((0,0),window=self.body,anchor='nw');self.body.bind('<Configure>',lambda e:self.canvas.configure(scrollregion=self.canvas.bbox('all')));self.canvas.bind('<Configure>',lambda e:self.canvas.itemconfigure(self.win,width=e.width));root.bind_all('<MouseWheel>',self.scroll);root.bind_all('<Button-4>',self.scroll);root.bind_all('<Button-5>',self.scroll)
         self.go('oficina');root.after(75,self.poll)
     def scroll(self,e):
         if isinstance(e.widget,(tk.Text,tk.Listbox,ttk.Combobox)):return
         self.canvas.yview_scroll(-1 if getattr(e,'num',None)==4 or getattr(e,'delta',0)>0 else 1,'units')
     def label(self,p,t,size=12,fg=TEXT,bold=False,bg=CARD,wrap=0):return tk.Label(p,text=t,font=('Segoe UI',size,'bold' if bold else 'normal'),fg=fg,bg=bg,anchor='w',justify='left',wraplength=wrap)
-    def btn(self,p,t,cmd,primary=False,nav=False):return tk.Button(p,text=t,command=cmd,bg=GOLD if primary else SIDE if nav else '#392d4c',fg=BG if primary else TEXT,activebackground=PURPLE,activeforeground=BG,relief='flat',bd=0,padx=13,pady=10,font=('Segoe UI',10,'bold'),cursor='hand2',anchor='w' if nav else 'center',highlightthickness=1,highlightbackground=LINE)
+    def btn(self,p,t,cmd,primary=False,nav=False):return button_help(tk.Button(p,text=t,command=cmd,bg=GOLD if primary else SIDE if nav else '#392d4c',fg=BG if primary else TEXT,activebackground=PURPLE,activeforeground=BG,relief='flat',bd=0,padx=13,pady=10,font=('Segoe UI',10,'bold'),cursor='hand2',anchor='w' if nav else 'center',highlightthickness=1,highlightbackground=LINE),t)
     def card(self,parent=None):
         f=tk.Frame(parent or self.body,bg=CARD,highlightbackground=LINE,highlightthickness=1);f.pack(fill='x',padx=26,pady=(0,14));inner=tk.Frame(f,bg=CARD);inner.pack(fill='both',expand=True,padx=20,pady=16);return inner
     def para(self,p,t,fg=MUTED,size=12,bold=False):
@@ -107,7 +108,7 @@ class App:
         c=self.card();a=self.lesson;self.para(c,f'AULA {list(AULAS).index(self.mode)+1:02d}/12   •   ETAPA {self.step+1}/3',GOLD,10,True);self.title(c,a[0]);self.para(c,'1  Entender e prever    →    2  Testar o motor    →    3  Conferir e aprender',PURPLE,11,True)
         if self.step==0:
             self.para(c,'Situação',TEXT,12,True);self.para(c,a[1]);self.para(c,'Dados fornecidos',TEXT,12,True);self.para(c,a[2]);self.para(c,a[3],GOLD,13,True)
-            for i,opt in enumerate(a[4]):tk.Radiobutton(c,text=opt,variable=self.answer,value=i,bg=INSET,fg=TEXT,activebackground=INSET,activeforeground=GOLD,selectcolor=SIDE,anchor='w',justify='left',wraplength=700,padx=10,pady=10,font=('Segoe UI',11)).pack(fill='x',pady=3)
+            for i,opt in enumerate(a[4]):attach(tk.Radiobutton(c,text=opt,variable=self.answer,value=i,bg=INSET,fg=TEXT,activebackground=INSET,activeforeground=GOLD,selectcolor=SIDE,anchor='w',justify='left',wraplength=700,padx=10,pady=10,font=('Segoe UI',11)), 'Selecione esta previsão: '+opt).pack(fill='x',pady=3)
             b=self.bar(c);self.btn(b,'Continuar para o teste  →',self.next_prediction,True).pack(side='left');self.btn(b,'Voltar aos cenários',lambda:self.go('lab')).pack(side='left',padx=8)
         elif self.step==1:
             self.para(c,'Sua previsão: '+a[4][self.answer.get()],TEXT,13,True);self.para(c,'Agora a fábrica receberá os dados estruturados por trás deste exemplo. O resultado vem do motor real, não de uma resposta pronta. O teste não grava no catálogo.');self.status=self.para(c,'Pronto para testar.',GOLD,12,True);b=self.bar(c);self.run_btn=self.btn(b,'Testar a fábrica',lambda:self.run(self.mode,self.lesson_data,True),True);self.run_btn.pack(side='left');self.btn(b,'Voltar',lambda:self.lesson_step(0)).pack(side='left',padx=8)
@@ -119,7 +120,7 @@ class App:
             self.para(c,a[6]);self.para(c,self.result.get('aviso','Resultado de simulação; não executa ações reais.'))
             b=self.bar(c);self.btn(b,'Próxima aula  →',self.next_lesson,True).pack(side='left');self.btn(b,'Ver dados técnicos',lambda:self.details(self.result)).pack(side='left',padx=8);self.btn(b,'Exportar teste',self.export_progress).pack(side='left')
             if self.mode in ('sintetizar','parametricas','replanejar'):self.btn(c,'Gerar outra variação deste cenário',lambda:self.start(self.mode,(self.variant+1)%3)).pack(anchor='w',pady=(10,0))
-            self.para(c,'Comentário do beta tester (opcional)',TEXT,11,True); note=tk.Text(c,height=3,bg=INSET,fg=TEXT,insertbackground=TEXT,relief='flat',wrap='word',padx=8,pady=6);note.pack(fill='x');note.insert('1.0',self.progress[self.mode].get('observacao_beta',''));note.bind('<KeyRelease>',lambda e:self.progress[self.mode].update(observacao_beta=note.get('1.0','end-1c')))
+            self.para(c,'Comentário do beta tester (opcional)',TEXT,11,True); note=tk.Text(c,height=3,bg=INSET,fg=TEXT,insertbackground=TEXT,relief='flat',wrap='word',padx=8,pady=6);note.pack(fill='x');attach(note,'Registre observações opcionais sobre o resultado da aula.');note.insert('1.0',self.progress[self.mode].get('observacao_beta',''));note.bind('<KeyRelease>',lambda e:self.progress[self.mode].update(observacao_beta=note.get('1.0','end-1c')))
     def next_prediction(self):
         if self.answer.get()<0:messagebox.showinfo('Escolha uma resposta','Selecione uma das três opções para continuar.');return
         self.lesson_step(1)
@@ -133,7 +134,7 @@ class App:
         self.mode=saved['mode'] if saved else 'sintetizar'
         self.result=None;self.result_mode=None
         c=self.card();self.para(c,'MOTOR DE PROCESSAMENTO  /  12 MOTORES DISPONÍVEIS',GOLD,10,True)
-        names=[f'{i+1:02d} — {a[0]}' for i,a in enumerate(AULAS.values())];self.selection=ttk.Combobox(c,values=names,state='readonly');self.selection.current(list(AULAS).index(self.mode));self.selection.pack(fill='x',pady=(2,4));self.selection.bind('<<ComboboxSelected>>',lambda e:self.change_mode());self.helptext=self.para(c,AULAS[self.mode][1],MUTED,10)
+        names=[f'{i+1:02d} — {a[0]}' for i,a in enumerate(AULAS.values())];self.selection=ttk.Combobox(c,values=names,state='readonly');self.selection.current(list(AULAS).index(self.mode));self.selection.pack(fill='x',pady=(2,4));attach(self.selection,'Escolha o motor adequado ao tipo de dados e ao objetivo da receita.');self.selection.bind('<<ComboboxSelected>>',lambda e:self.change_mode());self.helptext=self.para(c,AULAS[self.mode][1],MUTED,10)
         board=tk.Frame(self.body,bg=BG);board.pack(fill='x',padx=26,pady=(0,14));board.columnconfigure(0,weight=1,uniform='panels');board.columnconfigure(1,weight=1,uniform='panels')
         def panel():
             outer=tk.Frame(board,bg=CARD,highlightbackground=LINE,highlightthickness=1)
@@ -151,7 +152,7 @@ class App:
         board.bind('<Configure>',layout);layout(type('Size',(),{'width':self.canvas.winfo_width()-52})())
         self.para(c,'01  /  ENTRADA',GOLD,10,True);self.title(c,'Dados para análise');self.formattext=self.para(c,'',MUTED,10)
         edit=tk.Frame(c,bg=INSET,highlightbackground=LINE,highlightthickness=1);edit.pack(fill='both',expand=True)
-        self.input=tk.Text(edit,height=9,width=1,bg=INSET,fg=TEXT,insertbackground=TEXT,relief='flat',font=('Consolas',11),wrap='word',padx=12,pady=10,undo=True);sb=ttk.Scrollbar(edit,orient='vertical',command=self.input.yview);sb.pack(side='right',fill='y');self.input.configure(yscrollcommand=sb.set);self.input.pack(side='left',fill='both',expand=True)
+        self.input=tk.Text(edit,height=9,width=1,bg=INSET,fg=TEXT,insertbackground=TEXT,relief='flat',font=('Consolas',11),wrap='word',padx=12,pady=10,undo=True);sb=ttk.Scrollbar(edit,orient='vertical',command=self.input.yview);sb.pack(side='right',fill='y');self.input.configure(yscrollcommand=sb.set);self.input.pack(side='left',fill='both',expand=True);attach(self.input,'Digite ou cole dados no formato descrito acima. Use Exemplo se precisar de um modelo.');attach(sb,'Role os dados de entrada verticalmente.')
         self.input.configure(height=9 if board.wide else 6)
         self.fill_input()
         if saved:self.input.delete('1.0','end');self.input.insert('1.0',saved['raw'])
@@ -241,12 +242,12 @@ class App:
         try:rows=catalogo().listar()
         except Exception as e:self.para(c,str(e),RED);return
         self.para(c,f'{len(rows)} registros exibidos (até 200 recentes)',GOLD,11,True)
-        lb=tk.Listbox(c,height=12,bg=INSET,fg=TEXT,selectbackground=LINE,relief='flat',font=('Segoe UI',11));lb.pack(fill='x');
+        lb=tk.Listbox(c,height=12,bg=INSET,fg=TEXT,selectbackground=LINE,relief='flat',font=('Segoe UI',11));lb.pack(fill='x');attach(lb,'Selecione uma receita salva e clique em Ver selecionada.');
         for r in rows:lb.insert('end',r['receita'].get('tipo','receita')+'  •  '+r['id'][:16])
         b=self.bar(c);self.btn(b,'Ver selecionada',lambda:self.details(rows[lb.curselection()[0]]['receita']) if lb.curselection() else None).pack(side='left');self.btn(b,'Exportar catálogo',lambda:self.export_json(rows,'catalogo.json')).pack(side='left',padx=8);self.btn(b,'Atualizar',lambda:self.go('catalogo')).pack(side='left')
     def details(self,data):
         if data is None:return
-        w=tk.Toplevel(self.root);w.title('Dados técnicos • Fábrica de Receitas');w.geometry('800x590');w.configure(bg=BG);t=tk.Text(w,bg=INSET,fg=TEXT,font=('Consolas',11),wrap='word',padx=14,pady=10);t.pack(fill='both',expand=True,padx=14,pady=14);t.insert('1.0',dump(data));t.configure(state='disabled');self.btn(w,'Fechar',w.destroy).pack(pady=(0,12))
+        w=tk.Toplevel(self.root);w.title('Dados técnicos • Fábrica de Receitas');w.geometry('800x590');w.configure(bg=BG);t=tk.Text(w,bg=INSET,fg=TEXT,font=('Consolas',11),wrap='word',padx=14,pady=10);t.pack(fill='both',expand=True,padx=14,pady=14);t.insert('1.0',dump(data));t.configure(state='disabled');attach(t,'Dados técnicos completos, somente leitura.');self.btn(w,'Fechar',w.destroy).pack(pady=(0,12))
     def export_json(self,data,name):
         if data is None:return
         p=filedialog.asksaveasfilename(defaultextension='.json',initialfile=name,filetypes=[('JSON','*.json')]);
