@@ -2,7 +2,7 @@
 
 ![Ícone](assets/icone.png)
 
-**Aplicativo desktop de conhecimento procedural para Windows, Linux e macOS.**
+**Aplicativo desktop de conhecimento procedural. Windows, Linux e macOS são plataformas-alvo em homologação.**
 
 Idealização, direção técnica e desenvolvimento assistido por IA: **Douglas Corrêa Cavasso**. Contato: [douglas.cavasso@opet.edu.br](mailto:douglas.cavasso@opet.edu.br).
 
@@ -10,7 +10,7 @@ Idealização, direção técnica e desenvolvimento assistido por IA: **Douglas 
 
 A Fábrica de Receitas transforma exemplos, demonstrações, condições e dependências estruturadas em candidatos a procedimentos reutilizáveis. Seu objetivo é organizar memória procedural para sistemas de IA, em especial o futuro uso pelo NERAEL. É um programa independente: não exige o NERAEL, modelos LLM, serviços de IA, Java, C#, compiladores ou conexão permanente.
 
-A aplicação abre diretamente na oficina, em uma janela própria, com entrada de dados, seleção de motor, análise, evidências e catálogo. Os dois botões superiores **Como funciona?** e **Modo aula** são opcionais, e voltar preserva o trabalho em andamento. A página `index.html` é apenas o site público de apresentação e distribuição; não é a interface operacional.
+A aplicação abre diretamente na oficina, em uma janela própria, com entrada de dados, seleção de motor, análise, evidências e catálogo. Os dois botões superiores **Como funciona?** e **Modo aula** são opcionais, e voltar preserva o trabalho em andamento. A página `index.html` é apenas o site público de apresentação e distribuição; não é a interface operacional. Os botões e controles principais possuem explicações contextuais por cursor; F1 abre a ajuda do controle focado.
 
 ## Distribuição bloqueada — homologação em andamento
 
@@ -20,9 +20,9 @@ A aplicação abre diretamente na oficina, em uma janela própria, com entrada d
 
 A [página de apresentação](index.html) identifica a plataforma sem oferecer download de candidatos reprovados. Os instaladores históricos verificam Python ≥3.10, Tcl/Tk, SQLite e JSON. Se faltarem, provisionam o runtime via fonte oficial (Windows/macOS, com SHA-256 fixado) ou gerenciador da distribuição (Linux). A primeira instalação pode precisar de conexão e autorização administrativa. JSON é parte da biblioteca padrão, não um programa a instalar. Os 12 motores operacionais não precisam de NumPy; o acervo experimental preservado e testes têm dependências próprias. Após a instalação o uso é offline. Não há assinatura digital do projeto nesta entrega.
 
-A automação em `.github/workflows/distribuicao.yml` está preparada para gerar, testar e publicar instaladores nativos com Python/Tk incorporados (Windows `.exe`, Linux `.deb`, macOS `.pkg` por arquitetura). Esses pacotes ainda não foram produzidos nesta sessão; as três opções acima são instaladores de provisionamento já incluídos, não builds autônomos homologados.
+O workflow gera e testa candidatos autônomos com runtime incorporado (Windows EXE e portátil, Linux DEB, macOS PKG por arquitetura). A publicação automática está desativada. Os instaladores antigos na raiz não são builds homologados.
 
-Consulte [INSTALL.md](INSTALL.md), [hashes SHA-256](SHA256SUMS.txt) e [validação](docs/VALIDACAO.md).
+Consulte o [manual consolidado](documentos/MANUAL.md), [bloqueio](RELEASE_HOLD.md) e [validação](docs/VALIDACAO.md).
 
 ## Os 12 motores
 
