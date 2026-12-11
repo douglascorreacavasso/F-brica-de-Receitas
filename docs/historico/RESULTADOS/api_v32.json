@@ -1,0 +1,79 @@
+{
+  "rotas": {
+    "parametricas": {
+      "http": 200,
+      "tipo": "receita_parametrica",
+      "estado": null,
+      "catalogado": true
+    },
+    "guardas_compostas": {
+      "http": 200,
+      "tipo": "guardas_compostas",
+      "estado": null,
+      "catalogado": true
+    },
+    "grafo": {
+      "http": 200,
+      "tipo": "grafo_receita",
+      "estado": null,
+      "catalogado": true
+    },
+    "replanejar": {
+      "http": 200,
+      "tipo": "replanejamento",
+      "estado": "plano_encontrado",
+      "catalogado": true
+    },
+    "acoes": {
+      "http": 200,
+      "tipo": "modelo_acoes",
+      "estado": null,
+      "catalogado": true
+    },
+    "condicionais": {
+      "http": 200,
+      "tipo": "receita_condicional",
+      "estado": null,
+      "catalogado": true
+    },
+    "conformidade": {
+      "http": 200,
+      "tipo": "conformidade",
+      "estado": null,
+      "catalogado": true
+    },
+    "decompor": {
+      "http": 200,
+      "tipo": "decomposicao",
+      "estado": null,
+      "catalogado": true
+    },
+    "sintetizar": {
+      "http": 200,
+      "tipo": "receita_textual",
+      "estado": null,
+      "catalogado": true
+    },
+    "refinar": {
+      "http": 200,
+      "tipo": "receita_refinada",
+      "estado": "validado_amostra",
+      "catalogado": true
+    },
+    "descobrir": {
+      "http": 200,
+      "tipo": "receita_demonstrada",
+      "estado": "modelo_observado",
+      "catalogado": true
+    },
+    "planejar": {
+      "http": 200,
+      "tipo": "receita_simbolica",
+      "estado": "simulada_nao_executada",
+      "catalogado": true
+    }
+  },
+  "catalogo": 12,
+  "rejeicao_sem_token": 403,
+  "javascript": "node --check aprovado"
+}

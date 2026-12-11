@@ -1,0 +1,29 @@
+{
+  "ciclos_executados": 10000,
+  "verificacoes": 50000,
+  "verificadores": {
+    "planejamento": {
+      "ok": 10000,
+      "falhas": 0
+    },
+    "governanca": {
+      "ok": 10000,
+      "falhas": 0
+    },
+    "isolamento": {
+      "ok": 10000,
+      "falhas": 0
+    },
+    "orcamento": {
+      "ok": 10000,
+      "falhas": 0
+    },
+    "catalogo": {
+      "ok": 10000,
+      "falhas": 0
+    }
+  },
+  "falhas_exemplo": [],
+  "segundos": 10.973,
+  "metodo": "verificadores automatizados; não são agentes IA independentes; não é prova de ausência de bugs"
+}

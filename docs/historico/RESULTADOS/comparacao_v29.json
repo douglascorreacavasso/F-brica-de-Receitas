@@ -1,0 +1,9 @@
+{
+  "casos_pareados": 10000,
+  "anterior": 9720,
+  "novo": 9720,
+  "melhorias": 0,
+  "regressoes": 0,
+  "segundos": 22.31,
+  "observacao": "Sementes 20000–29999; ordenação estável; não diretamente comparável ao relatório histórico."
+}

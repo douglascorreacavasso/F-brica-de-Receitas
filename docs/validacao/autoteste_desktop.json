@@ -1,0 +1,14 @@
+{
+  "sintetizar": true,
+  "planejar": true,
+  "refinar": true,
+  "descobrir": true,
+  "acoes": true,
+  "condicionais": true,
+  "conformidade": true,
+  "decompor": true,
+  "parametricas": true,
+  "guardas_compostas": true,
+  "grafo": true,
+  "replanejar": true
+}

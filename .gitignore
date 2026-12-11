@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+build/
+dist/
+resultados_locais/
+*.sqlite3*
+/dados/
+/src/dados/
+/windows/bootstrap/payload.zip
+/windows/bootstrap/*.syso
+/windows/bootstrap/*.exe
+*.spec

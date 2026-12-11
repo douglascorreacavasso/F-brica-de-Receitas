@@ -1,0 +1,50 @@
+{
+  "ciclos": 25000,
+  "semente_inicial": 205000,
+  "verificacoes": 250000,
+  "resultados": {
+    "parametros": {
+      "ok": 25000,
+      "falhas": 0
+    },
+    "ambiguidade": {
+      "ok": 25000,
+      "falhas": 0
+    },
+    "guardas": {
+      "ok": 25000,
+      "falhas": 0
+    },
+    "desconhecidos": {
+      "ok": 25000,
+      "falhas": 0
+    },
+    "grafo": {
+      "ok": 25000,
+      "falhas": 0
+    },
+    "ciclo": {
+      "ok": 25000,
+      "falhas": 0
+    },
+    "replanejamento": {
+      "ok": 25000,
+      "falhas": 0
+    },
+    "orcamento": {
+      "ok": 25000,
+      "falhas": 0
+    },
+    "regressao": {
+      "ok": 25000,
+      "falhas": 0
+    },
+    "identidade": {
+      "ok": 25000,
+      "falhas": 0
+    }
+  },
+  "falhas_exemplo": [],
+  "segundos": 19.662,
+  "metodo": "10 verificadores automatizados, cenários sintéticos com sementes; não agentes LLM"
+}

@@ -1,0 +1,59 @@
+{
+  "ciclos": 12500,
+  "verificacoes": 150000,
+  "resultados": {
+    "efeitos": {
+      "ok": 12500,
+      "falhas": 0
+    },
+    "abstencao": {
+      "ok": 12500,
+      "falhas": 0
+    },
+    "contradicao": {
+      "ok": 12500,
+      "falhas": 0
+    },
+    "guardas": {
+      "ok": 12500,
+      "falhas": 0
+    },
+    "isolamento": {
+      "ok": 12500,
+      "falhas": 0
+    },
+    "alinhamento": {
+      "ok": 12500,
+      "falhas": 0
+    },
+    "otimalidade": {
+      "ok": 12500,
+      "falhas": 0
+    },
+    "macros": {
+      "ok": 12500,
+      "falhas": 0
+    },
+    "ciclos": {
+      "ok": 12500,
+      "falhas": 0
+    },
+    "legado": {
+      "ok": 12500,
+      "falhas": 0
+    },
+    "orcamento": {
+      "ok": 12500,
+      "falhas": 0
+    },
+    "catalogo": {
+      "ok": 12500,
+      "falhas": 0
+    }
+  },
+  "falhas_exemplo": [],
+  "semente_inicial": 130000,
+  "roundtrips_sqlite": 125,
+  "segundos": 13.464,
+  "metodo": "12 verificadores automatizados, casos sintéticos determinísticos, sem agentes LLM; roundtrip SQLite a cada 100 ciclos"
+}

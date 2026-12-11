@@ -1,0 +1,12 @@
+{
+  "formato": "PE32+",
+  "arquitetura": "x86-64",
+  "subsistema": "GUI",
+  "recursos_icone": [
+    3,
+    14
+  ],
+  "payload_verificado": true,
+  "sha256": "5d15c133d55921ff00f38645155541d1047a33601ce5704f02aa4736ccceba4c",
+  "executado_no_windows": false
+}

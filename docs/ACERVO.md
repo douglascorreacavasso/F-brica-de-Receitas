@@ -1,0 +1,3 @@
+# Acervo original e preservação
+
+O pacote operacional reúne todo o código da V32 e seus relatórios. O acervo bruto original `fabrica de receitas.rar` (296.329.488 bytes) permanece separado, intacto. Ele também consta em `ACERVO_ORIGINAL/` no pacote completo da V29. Não é dependência do motor local. O GitHub bloqueia arquivos acima de 100 MiB em Git comum; mantenha o RAR fora do repositório, publique-o como asset separado de Release quando autorizado, ou configure Git LFS e verifique a cota. Antes de redistribuir, revise conteúdo, direitos e dados pessoais. O SHA-256 do original está registrado em `ACERVO.sha256`.

@@ -1,0 +1,43 @@
+{
+  "ciclos": 50000,
+  "verificacoes": 400000,
+  "semente_inicial": 30000,
+  "resultados": {
+    "refinamento": {
+      "ok": 50000,
+      "falhas": 0
+    },
+    "isolamento": {
+      "ok": 50000,
+      "falhas": 0
+    },
+    "ambiguidade": {
+      "ok": 50000,
+      "falhas": 0
+    },
+    "orcamento": {
+      "ok": 50000,
+      "falhas": 0
+    },
+    "demonstracoes": {
+      "ok": 50000,
+      "falhas": 0
+    },
+    "sub_receitas": {
+      "ok": 50000,
+      "falhas": 0
+    },
+    "planejamento": {
+      "ok": 50000,
+      "falhas": 0
+    },
+    "catalogo": {
+      "ok": 50000,
+      "falhas": 0
+    }
+  },
+  "falhas_exemplo": [],
+  "roundtrips_sqlite": 500,
+  "segundos": 24.141,
+  "metodo": "8 verificadores automatizados por ciclo; catálogo SQLite amostrado; sem agentes LLM ou reescrita automática"
+}

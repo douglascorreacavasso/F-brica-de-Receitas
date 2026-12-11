@@ -1,0 +1,46 @@
+{
+  "rotas": {
+    "acoes": {
+      "status": 200,
+      "tipo": "modelo_acoes",
+      "cobertura": 1.0
+    },
+    "condicionais": {
+      "status": 200,
+      "tipo": "receita_condicional",
+      "cobertura": 1.0
+    },
+    "conformidade": {
+      "status": 200,
+      "tipo": "conformidade",
+      "cobertura": null
+    },
+    "decompor": {
+      "status": 200,
+      "tipo": "decomposicao",
+      "cobertura": null
+    },
+    "sintetizar": {
+      "status": 200,
+      "tipo": "receita_textual",
+      "cobertura": null
+    },
+    "refinar": {
+      "status": 200,
+      "tipo": "receita_refinada",
+      "cobertura": null
+    },
+    "descobrir": {
+      "status": 200,
+      "tipo": "receita_demonstrada",
+      "cobertura": null
+    },
+    "planejar": {
+      "status": 200,
+      "tipo": "receita_simbolica",
+      "cobertura": null
+    }
+  },
+  "catalogo": 8,
+  "token_invalido": 403
+}
