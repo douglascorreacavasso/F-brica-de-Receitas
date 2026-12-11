@@ -1,4 +1,6 @@
-# Instalação e verificação
+# Instalação e verificação — histórico de provisionamento V35
+
+> NÃO HOMOLOGADO. Os procedimentos seguintes são preservados como referência técnica, não como instrução de instalação final. O inicializador da raiz não aciona mais o instalador antigo. Veja [bloqueio](../RELEASE_HOLD.md).
 
 Este projeto é um aplicativo de computador, não um site de processamento. No GitHub Pages, o botão Baixar identifica o sistema; no repositório, baixe o instalador da raiz. Não é preciso instalar Python manualmente em uma configuração suportada: os instaladores tentam provisionar o necessário.
 
