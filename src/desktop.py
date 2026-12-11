@@ -8,6 +8,16 @@ from tooltips import attach,button_help
 BG='#15131d'; SIDE='#1b1825'; CARD='#211e2d'; INSET='#15131d'; TEXT='#f4f0fa'; MUTED='#bdb5cc'; GOLD='#e5c27d'; PURPLE='#ac91e5'; GREEN='#94d6b2'; RED='#ffafad'; LINE='#40364f'
 VERSION='35.0.0'
 
+def window_limits(root):
+    # Leave room for title bar, taskbar and Dock; Tk reports logical pixels.
+    width=max(320,root.winfo_screenwidth()-32)
+    height=max(240,root.winfo_screenheight()-96)
+    return width,height
+
+def fitted_size(root,width,height):
+    available_w,available_h=window_limits(root)
+    return min(width,available_w),min(height,available_h)
+
 def setup_identity():
     if sys.platform=='win32':
         try:ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('DouglasCavasso.FabricaReceitas.Desktop')
@@ -18,7 +28,9 @@ def dump(x):return json.dumps(x,ensure_ascii=False,indent=2,allow_nan=False)
 class App:
     def __init__(self,root):
         self.root=root;self.page=None;self.workspace=None;self.return_page='oficina';self.mode='sintetizar';self.step=0;self.variant=0;self.answer=tk.IntVar(value=-1);self.result=None;self.result_mode=None;self.progress={};self.history=[];self.busy=False;self.q=queue.Queue();self.generation=0
-        root.title('Fábrica de Receitas • V35');root.geometry('1360x820');root.minsize(900,650);root.configure(bg=BG)
+        root.title('Fábrica de Receitas • V35')
+        w,h=fitted_size(root,1360,820);minimum=fitted_size(root,900,650)
+        root.minsize(*minimum);root.geometry(f'{w}x{h}');root.configure(bg=BG)
         try:
             self.icon=tk.PhotoImage(file=str(ROOT/'icone.png'));root.iconphoto(True,self.icon)
             if sys.platform=='win32':root.iconbitmap(str(ROOT/'icone.ico'))
@@ -26,7 +38,7 @@ class App:
         sty=ttk.Style();sty.theme_use('clam');sty.configure('TCombobox',fieldbackground=INSET,background=CARD,foreground=TEXT,arrowcolor=GOLD,padding=8);sty.map('TCombobox',fieldbackground=[('readonly',INSET)],foreground=[('readonly',TEXT)]);sty.configure('Vertical.TScrollbar',background=LINE,troughcolor=BG,arrowcolor=MUTED,bordercolor=BG,lightcolor=LINE,darkcolor=LINE)
         root.option_add('*Font','{Segoe UI} 10');root.option_add('*TCombobox*Listbox.background',INSET);root.option_add('*TCombobox*Listbox.foreground',TEXT)
         self.shell=tk.Frame(root,bg=BG);self.shell.pack(fill='both',expand=True)
-        self.sidebar=tk.Frame(self.shell,bg=SIDE,width=202);self.sidebar.pack(side='left',fill='y');self.sidebar.pack_propagate(False)
+        self.sidebar=tk.Frame(self.shell,bg=SIDE,width=202 if w>=900 else 170);self.sidebar.pack(side='left',fill='y');self.sidebar.pack_propagate(False)
         brand=tk.Frame(self.sidebar,bg=SIDE);brand.pack(fill='x',padx=19,pady=(25,20))
         if hasattr(self,'icon'):
             self.small_icon=self.icon.subsample(4,4);tk.Label(brand,image=self.small_icon,bg=SIDE).pack(anchor='w')
@@ -38,13 +50,35 @@ class App:
         right=tk.Frame(self.shell,bg=BG);right.pack(side='left',fill='both',expand=True)
         top=tk.Frame(right,bg=SIDE,highlightbackground=LINE,highlightthickness=1);top.pack(fill='x',padx=18,pady=(16,10))
         self.heading=self.label(top,'',17,TEXT,True,bg=SIDE);self.heading.pack(side='left',padx=15,pady=12)
-        self.lesson_button=self.btn(top,'Modo aula',lambda:self.go('lab'));self.lesson_button.pack(side='right',padx=(4,12),pady=8)
-        self.guide_button=self.btn(top,'Como funciona?',lambda:self.go('aula'));self.guide_button.pack(side='right',padx=4,pady=8)
-        self.back_button=self.btn(top,'Voltar ao programa',self.back_to_work,True)
+        self.header_actions=tk.Frame(top,bg=SIDE);self.header_actions.pack(side='right',anchor='e',padx=6,pady=4)
+        self.lesson_button=self.btn(self.header_actions,'Modo aula',lambda:self.go('lab'));self.lesson_button.pack(side='right',padx=4,pady=4)
+        self.guide_button=self.btn(self.header_actions,'Como funciona?',lambda:self.go('aula'));self.guide_button.pack(side='right',padx=4,pady=4)
+        self.back_button=self.btn(self.header_actions,'Voltar ao programa',self.back_to_work,True)
+        self.header=top;self.header_layout=None;self.header_button_layout=None
+        top.bind('<Configure>',lambda e:self.reflow_header(),add='+')
         self.count=self.label(right,'',10,GOLD,True,bg=BG)
         self.canvas=tk.Canvas(right,bg=BG,highlightthickness=0);sb=ttk.Scrollbar(right,orient='vertical',command=self.canvas.yview);sb.pack(side='right',fill='y');self.canvas.pack(fill='both',expand=True);self.canvas.configure(yscrollcommand=sb.set);attach(sb,'Role verticalmente a área de trabalho.')
         self.body=tk.Frame(self.canvas,bg=BG);self.win=self.canvas.create_window((0,0),window=self.body,anchor='nw');self.body.bind('<Configure>',lambda e:self.canvas.configure(scrollregion=self.canvas.bbox('all')));self.canvas.bind('<Configure>',lambda e:self.canvas.itemconfigure(self.win,width=e.width));root.bind_all('<MouseWheel>',self.scroll);root.bind_all('<Button-4>',self.scroll);root.bind_all('<Button-5>',self.scroll)
         self.go('oficina');root.after(75,self.poll)
+    def reflow_header(self):
+        width=self.header.winfo_width()
+        if width<=1:return
+        buttons=[self.lesson_button,self.guide_button]
+        if self.back_button.winfo_manager():buttons.append(self.back_button)
+        button_width=sum(b.winfo_reqwidth()+8 for b in buttons)+12
+        button_mode='vertical' if width<button_width else 'horizontal'
+        stacked=width<self.heading.winfo_reqwidth()+30+button_width
+        if self.header_layout!=stacked:
+            self.header_layout=stacked
+            self.heading.pack_forget();self.header_actions.pack_forget()
+            self.heading.pack(side='top' if stacked else 'left',anchor='w',padx=15,pady=(8,4) if stacked else 12)
+            self.header_actions.pack(side='top' if stacked else 'right',anchor='e',fill='x' if stacked else 'none',padx=6,pady=4)
+        signature=(button_mode,len(buttons))
+        if self.header_button_layout!=signature:
+            self.header_button_layout=signature
+            for b in buttons:b.pack_forget()
+            for b in buttons:
+                b.pack(side='top' if button_mode=='vertical' else 'right',anchor='e',fill='x' if button_mode=='vertical' else 'none',padx=4,pady=4)
     def scroll(self,e):
         if isinstance(e.widget,(tk.Text,tk.Listbox,ttk.Combobox)):return
         self.canvas.yview_scroll(-1 if getattr(e,'num',None)==4 or getattr(e,'delta',0)>0 else 1,'units')
@@ -53,7 +87,7 @@ class App:
     def card(self,parent=None):
         f=tk.Frame(parent or self.body,bg=CARD,highlightbackground=LINE,highlightthickness=1);f.pack(fill='x',padx=26,pady=(0,14));inner=tk.Frame(f,bg=CARD);inner.pack(fill='both',expand=True,padx=20,pady=16);return inner
     def para(self,p,t,fg=MUTED,size=12,bold=False):
-        l=self.label(p,t,size,fg,bold,wrap=740);l.pack(fill='x',anchor='w',pady=(3,7));p.bind('<Configure>',lambda e:l.configure(wraplength=max(260,e.width-14)),add='+');return l
+        l=self.label(p,t,size,fg,bold,wrap=740);l.pack(fill='x',anchor='w',pady=(3,7));p.bind('<Configure>',lambda e:l.configure(wraplength=max(80,e.width-14)),add='+');return l
     def title(self,p,t):return self.para(p,t,TEXT,17,True)
     def bar(self,p):f=tk.Frame(p,bg=CARD);f.pack(fill='x',pady=(9,0));return f
     def remember_workspace(self):
@@ -86,6 +120,7 @@ class App:
         else:self.back_button.pack_forget();self.count.pack_forget()
         self.heading.configure(text={'aula':'Como funciona','lab':'Modo aula','oficina':'Criar receita','catalogo':'Catálogo local','lesson':'Aula guiada'}[page]);self.count.configure(text=f'{sum(x["motor_aprovado"] for x in self.progress.values())}/12 aulas validadas nesta sessão');self.canvas.yview_moveto(0)
         getattr(self,'show_'+page)()
+        self.root.after_idle(self.reflow_header)
     def show_aula(self):
         c=self.card();self.title(c,'O que é uma receita para uma IA?');self.para(c,'É uma sequência reutilizável de instruções. Exemplo: observar → conferir → salvar. Uma IA pode reaproveitar essa sequência quando encontra outro problema semelhante. A fábrica é um motor independente, desenvolvido para futura integração com a memória do NERAEL.')
         self.para(c,'O que você fornece: exemplos de antes/depois, ações com requisitos, registros de procedimentos ou grafos de dependência. O que recebe: uma hipótese estruturada, evidências, validações e limitações.')
@@ -108,7 +143,9 @@ class App:
         c=self.card();a=self.lesson;self.para(c,f'AULA {list(AULAS).index(self.mode)+1:02d}/12   •   ETAPA {self.step+1}/3',GOLD,10,True);self.title(c,a[0]);self.para(c,'1  Entender e prever    →    2  Testar o motor    →    3  Conferir e aprender',PURPLE,11,True)
         if self.step==0:
             self.para(c,'Situação',TEXT,12,True);self.para(c,a[1]);self.para(c,'Dados fornecidos',TEXT,12,True);self.para(c,a[2]);self.para(c,a[3],GOLD,13,True)
-            for i,opt in enumerate(a[4]):attach(tk.Radiobutton(c,text=opt,variable=self.answer,value=i,bg=INSET,fg=TEXT,activebackground=INSET,activeforeground=GOLD,selectcolor=SIDE,anchor='w',justify='left',wraplength=700,padx=10,pady=10,font=('Segoe UI',11)), 'Selecione esta previsão: '+opt).pack(fill='x',pady=3)
+            for i,opt in enumerate(a[4]):
+                radio=attach(tk.Radiobutton(c,text=opt,variable=self.answer,value=i,bg=INSET,fg=TEXT,activebackground=INSET,activeforeground=GOLD,selectcolor=SIDE,anchor='w',justify='left',wraplength=700,padx=10,pady=10,font=('Segoe UI',11)), 'Selecione esta previsão: '+opt)
+                radio.pack(fill='x',pady=3);radio.bind('<Configure>',lambda e,r=radio:r.configure(wraplength=max(80,e.width-54)),add='+')
             b=self.bar(c);self.btn(b,'Continuar para o teste  →',self.next_prediction,True).pack(side='left');self.btn(b,'Voltar aos cenários',lambda:self.go('lab')).pack(side='left',padx=8)
         elif self.step==1:
             self.para(c,'Sua previsão: '+a[4][self.answer.get()],TEXT,13,True);self.para(c,'Agora a fábrica receberá os dados estruturados por trás deste exemplo. O resultado vem do motor real, não de uma resposta pronta. O teste não grava no catálogo.');self.status=self.para(c,'Pronto para testar.',GOLD,12,True);b=self.bar(c);self.run_btn=self.btn(b,'Testar a fábrica',lambda:self.run(self.mode,self.lesson_data,True),True);self.run_btn.pack(side='left');self.btn(b,'Voltar',lambda:self.lesson_step(0)).pack(side='left',padx=8)
@@ -135,12 +172,12 @@ class App:
         self.result=None;self.result_mode=None
         c=self.card();self.para(c,'MOTOR DE PROCESSAMENTO  /  12 MOTORES DISPONÍVEIS',GOLD,10,True)
         names=[f'{i+1:02d} — {a[0]}' for i,a in enumerate(AULAS.values())];self.selection=ttk.Combobox(c,values=names,state='readonly');self.selection.current(list(AULAS).index(self.mode));self.selection.pack(fill='x',pady=(2,4));attach(self.selection,'Escolha o motor adequado ao tipo de dados e ao objetivo da receita.');self.selection.bind('<<ComboboxSelected>>',lambda e:self.change_mode());self.helptext=self.para(c,AULAS[self.mode][1],MUTED,10)
-        board=tk.Frame(self.body,bg=BG);board.pack(fill='x',padx=26,pady=(0,14));board.columnconfigure(0,weight=1,uniform='panels');board.columnconfigure(1,weight=1,uniform='panels')
+        board=tk.Frame(self.body,bg=BG);self.office_board=board;board.pack(fill='x',padx=26,pady=(0,14));board.columnconfigure(0,weight=1,uniform='panels');board.columnconfigure(1,weight=1,uniform='panels')
         def panel():
             outer=tk.Frame(board,bg=CARD,highlightbackground=LINE,highlightthickness=1)
             inner=tk.Frame(outer,bg=CARD);inner.pack(fill='both',expand=True,padx=16,pady=14)
             return outer,inner
-        left,c=panel();right,out=panel()
+        left,c=panel();right,out=panel();self.office_panels=(left,right)
         def layout(e):
             wide=e.width>=880
             if getattr(board,'wide',None)==wide:return
@@ -247,7 +284,7 @@ class App:
         b=self.bar(c);self.btn(b,'Ver selecionada',lambda:self.details(rows[lb.curselection()[0]]['receita']) if lb.curselection() else None).pack(side='left');self.btn(b,'Exportar catálogo',lambda:self.export_json(rows,'catalogo.json')).pack(side='left',padx=8);self.btn(b,'Atualizar',lambda:self.go('catalogo')).pack(side='left')
     def details(self,data):
         if data is None:return
-        w=tk.Toplevel(self.root);w.title('Dados técnicos • Fábrica de Receitas');w.geometry('800x590');w.configure(bg=BG);t=tk.Text(w,bg=INSET,fg=TEXT,font=('Consolas',11),wrap='word',padx=14,pady=10);t.pack(fill='both',expand=True,padx=14,pady=14);t.insert('1.0',dump(data));t.configure(state='disabled');attach(t,'Dados técnicos completos, somente leitura.');self.btn(w,'Fechar',w.destroy).pack(pady=(0,12))
+        w=tk.Toplevel(self.root);w.title('Dados técnicos • Fábrica de Receitas');w.geometry('%dx%d'%fitted_size(w,800,590));w.configure(bg=BG);t=tk.Text(w,bg=INSET,fg=TEXT,font=('Consolas',11),wrap='word',padx=14,pady=10);t.pack(fill='both',expand=True,padx=14,pady=14);t.insert('1.0',dump(data));t.configure(state='disabled');attach(t,'Dados técnicos completos, somente leitura.');self.btn(w,'Fechar',w.destroy).pack(pady=(0,12))
     def export_json(self,data,name):
         if data is None:return
         p=filedialog.asksaveasfilename(defaultextension='.json',initialfile=name,filetypes=[('JSON','*.json')]);
