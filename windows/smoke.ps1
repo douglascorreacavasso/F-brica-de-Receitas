@@ -2,8 +2,11 @@ $ErrorActionPreference='Stop'
 $setup=(Resolve-Path dist/FabricaReceitas-Setup.exe).Path
 $parent=if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { $env:TEMP }
 $dir=Join-Path $parent ('fabrica-smoke-'+[guid]::NewGuid())
-$env:FABRICA_DADOS=Join-Path $dir 'dados-teste'
-$p=Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=`"$dir`"") -PassThru -Wait
+$qa=Join-Path $parent ('fabrica-catalogo-'+[guid]::NewGuid())
+python scripts/qa_catalog.py seed $qa
+if ($LASTEXITCODE -ne 0) {throw 'Falha ao preparar catálogo QA'}
+$env:FABRICA_DADOS=Join-Path $qa 'dados'
+$p=Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=`"$dir`"","/LOG=`"$qa\install.log`"") -PassThru -Wait
 if ($p.ExitCode -ne 0) { throw 'Instalação falhou' }
 try {
   $exe=Join-Path $dir 'FabricaReceitas.exe'
@@ -19,6 +22,12 @@ try {
   $r=Get-Content $ui -Raw -Encoding UTF8 | ConvertFrom-Json
   if ($r.aulas -ne 12 -or !$r.abertura_operacional -or !$r.catalogo_isolado -or !$r.rascunho_e_resultado_preservados) {throw 'Regressão gráfica'}
   Copy-Item $ui (Join-Path (Resolve-Path dist) 'windows-ui-selftest.json')
+  python scripts/qa_catalog.py check $qa
+  if ($LASTEXITCODE -ne 0) {throw 'Dados alterados na instalação'}
+  $reinstall=Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=`"$dir`"","/LOG=`"$qa\reinstall.log`"") -PassThru -Wait
+  if ($reinstall.ExitCode -ne 0) {throw 'Reinstalação falhou'}
+  python scripts/qa_catalog.py check $qa
+  if ($LASTEXITCODE -ne 0) {throw 'Dados alterados na reinstalação'}
   # Janela real, sem navegador. CI pode precisar de sessão gráfica interativa.
   $gui=Start-Process $exe -PassThru
   try {
@@ -40,5 +49,9 @@ public static class WindowIcon {
   if (!(Test-Path $uninstall)) {throw 'Desinstalador ausente'}
   if (Test-Path $uninstall) { $u=Start-Process $uninstall -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -PassThru -Wait; if ($u.ExitCode -ne 0) { throw 'Desinstalação falhou' } }
 }
+python scripts/qa_catalog.py check $qa
+if ($LASTEXITCODE -ne 0) {throw 'Dados alterados na desinstalação'}
+if (Test-Path (Join-Path $dir 'FabricaReceitas.exe')) {throw 'Executável permaneceu após desinstalação'}
+Copy-Item "$qa\*.log" dist/ -ErrorAction SilentlyContinue
 $hash=(Get-FileHash $setup -Algorithm SHA256).Hash.ToLower()
 "$hash  FabricaReceitas-Setup.exe" | Set-Content dist/SHA256SUMS.txt -Encoding ascii
