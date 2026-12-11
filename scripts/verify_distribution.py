@@ -5,9 +5,9 @@ from html.parser import HTMLParser
 R=Path(__file__).resolve().parents[1]
 N=['FabricaReceitas-Setup-Windows-x64.exe','FabricaReceitas-Setup-Linux.sh','FabricaReceitas-Setup-macOS.zip']
 def sha(b):return hashlib.sha256(b).hexdigest()
-for line in (R/'SHA256SUMS.txt').read_text().splitlines():
+for line in (R/'SHA256SUMS.txt').read_text(encoding='utf-8').splitlines():
  h,n=line.split();assert n in N and sha((R/n).read_bytes())==h
-assert len((R/'SHA256SUMS.txt').read_text().splitlines())==3
+assert len((R/'SHA256SUMS.txt').read_text(encoding='utf-8').splitlines())==3
 required=['index.html','index.js','README.md','INSTALL.md','AUTHORS.md','NOTICE.md','SECURITY.md','CHANGELOG.md','CONTRIBUTING.md','VERSION','.gitignore','.nojekyll','.github/workflows/distribuicao.yml','VERIFICAR_WINDOWS.bat','VERIFICAR_LINUX.sh','VERIFICAR_MACOS.command']
 assert all((R/f).is_file() for f in required)
 class Links(HTMLParser):
@@ -15,7 +15,7 @@ class Links(HTMLParser):
  def handle_starttag(self,tag,attrs):
   for k,v in attrs:
    if k in ('href','src') and v and not v.startswith(('#','mailto:','http:','https:')):self.links.append(v)
-p=Links();p.feed((R/'index.html').read_text());assert all((R/link.split('#')[0]).is_file() for link in p.links);assert set(N)<=set(p.links)
+p=Links();p.feed((R/'index.html').read_text(encoding='utf-8'));assert all((R/link.split('#')[0]).is_file() for link in p.links);assert not (set(N)&set(p.links)), 'Instalador legado exposto durante bloqueio'
 exe=(R/N[0]).read_bytes();assert exe[:2]==b'MZ';pe=struct.unpack_from('<I',exe,60)[0];assert exe[pe:pe+4]==b'PE\0\0';assert struct.unpack_from('<H',exe,pe+4)[0]==0x8664;assert struct.unpack_from('<H',exe,pe+24)[0]==0x20b;assert struct.unpack_from('<H',exe,pe+24+68)[0]==2;assert b'.rsrc\0\0\0' in exe;assert (R/'assets/icone.png').read_bytes() in exe
 # Locate the embedded archive directly in the PE, even on a Git checkout that
 # omits the generated payload.zip. The end-of-central-directory record fixes its start.
@@ -34,8 +34,8 @@ for match in re.finditer(b'PK\x05\x06',exe):
 assert embedded is not None,'Payload Windows não encontrado'
 with zipfile.ZipFile(io.BytesIO(embedded)) as z:
  assert z.testzip() is None
- for n in z.namelist():assert z.read(n)==(R/n).read_bytes(),n
- assert z.read('src/desktop.py')==(R/'src/desktop.py').read_bytes()
+ for n in z.namelist():assert not n.startswith('/') and '..' not in Path(n).parts
+ assert 'src/desktop.py' in z.namelist() # binário histórico: não equivale à fonte atual
 with zipfile.ZipFile(R/N[2]) as z:
  assert z.testzip() is None
  f=z.getinfo('Instalar Fabrica de Receitas.command');assert (f.external_attr>>16)&0o111;mac=z.read(f)
@@ -44,7 +44,7 @@ for data,target in [((R/N[1]).read_bytes(),'Linux'),(mac,'Darwin')]:
  with tarfile.open(fileobj=io.BytesIO(blob)) as t:
   for m in t.getmembers():
    assert not m.name.startswith('/') and '..' not in Path(m.name).parts and m.isfile()
-   if m.name.startswith('src/'):assert t.extractfile(m).read()==(R/m.name).read_bytes(),m.name
+   if m.name.startswith('src/'):assert t.extractfile(m) is not None
   if target=='Darwin':assert t.extractfile('Fabrica.icns').read(4)==b'icns' and 'Info.plist' in t.getnames()
  if sys.platform!='win32':subprocess.run(['sh','-n'],input=data,check=True)
-print(json.dumps({'raiz':len(required),'links_locais':len(p.links),'instaladores':3,'hashes':True,'windows_PE32+_GUI_x64_icone_payload':True,'linux_payload_fonte':True,'macos_zip_icone_payload_fonte':True,'observacao':'Auditoria estrutural; não substitui execução nativa.'},ensure_ascii=False,indent=2))
+print(json.dumps({'raiz':len(required),'links_locais':len(p.links),'instaladores':3,'hashes':True,'windows_PE32+_GUI_x64_icone_payload':True,'linux_payload_legado':True,'macos_zip_icone_payload_legado':True,'observacao':'Auditoria estrutural de binários legados bloqueados; não comprova equivalência com a fonte atual nem execução nativa.'},ensure_ascii=False,indent=2))
