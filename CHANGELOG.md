@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## V35 — rodada 2 de homologação, 2026-12-11 (sem release)
+- Corrigida adaptação da janela à tela, organização do cabeçalho, quebra de linha e verificação de geometria real.
+- CI anterior: Linux DEB e macOS Intel PKG passaram instalação e reinstalação; Windows e Apple Silicon falharam na verificação de largura. Nova rodada necessária.
+- Três resoluções Linux exercitadas localmente na correção; logs de falha do autoteste empacotado passam a ser preservados.
+
 ## V35 — revisão interna de homologação, 2026-12-11 (sem release)
 - Protocolo universal aplicado à distribuição: downloads legados e publicação automática bloqueados.
 - Páginas PT-BR/EN com seletor de idioma e manual consolidado; README em inglês; traduções integrais do desktop ainda pendentes.
