@@ -9,4 +9,13 @@ $compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
 if (!(Test-Path $compiler)) { throw 'Instale Inno Setup 6 antes de compilar.' }
 & $compiler windows/installer.iss
 if ($LASTEXITCODE -ne 0) { throw 'Inno Setup falhou' }
-Get-FileHash dist/FabricaReceitas-Setup.exe -Algorithm SHA256 | Format-List
+$portable=Join-Path (Resolve-Path dist) 'FabricaReceitas-Portable-Windows-x64.zip'
+$exe=Join-Path (Resolve-Path dist) 'FabricaReceitas\FabricaReceitas.exe'
+$out=Join-Path (Resolve-Path dist) 'portable-selftest.json'
+$p=Start-Process $exe -ArgumentList "--self-test `"$out`"" -PassThru
+if (!$p.WaitForExit(60000)) {$p.Kill();throw 'Autoteste portátil excedeu limite'}
+if ($p.ExitCode -ne 0 -or !(Test-Path $out)) {throw 'Autoteste portátil falhou'}
+& $Python scripts/check_selftest.py $out
+if ($LASTEXITCODE -ne 0) {throw 'Resultados portáteis divergentes'}
+Compress-Archive -Path 'dist/FabricaReceitas/*' -DestinationPath $portable -Force
+Get-FileHash dist/FabricaReceitas-Setup.exe,$portable -Algorithm SHA256 | Format-List
