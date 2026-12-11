@@ -40,6 +40,14 @@ jobs:
             dist/SHA256SUMS.txt
             dist/*.log
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: Windows-diagnostics
+          path: |
+            dist/*selftest.json
+            dist/*.log
+          if-no-files-found: warn
   linux:
     runs-on: ubuntu-22.04
     timeout-minutes: 35
@@ -51,7 +59,14 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y xvfb python3-tk
       - run: python -m pip install -r requirements-dev.txt -r requirements-build.txt
       - run: python scripts/verify_distribution.py && node scripts/test_index.js
-      - run: python -m pytest -q && xvfb-run -a python scripts/smoke_desktop.py
+      - run: python -m pytest -q
+      - name: Testar interface em três resoluções
+        shell: bash
+        run: |
+          for res in 800x600 1024x768 1600x900; do
+            echo "QA display: $res"
+            xvfb-run -a -s "-screen 0 ${res}x24" python scripts/smoke_desktop.py
+          done
       - run: bash packaging/linux/build.sh
       - run: (cd dist && sha256sum FabricaReceitas-Linux-*.deb > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
