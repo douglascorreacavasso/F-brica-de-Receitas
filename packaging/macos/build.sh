@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-python packaging/build_unix.py
 mkdir -p build-icons
 python -c 'from PIL import Image; Image.open("assets/icone.png").save("build-icons/Fabrica.icns",format="ICNS")'
 python -m PyInstaller --noconfirm --clean --onedir --windowed --name FabricaReceitas --icon build-icons/Fabrica.icns --osx-bundle-identifier br.com.douglascavasso.fabricareceitas --add-data 'src/cenarios_base.json:.' --add-data 'src/icone.png:.' --add-data 'src/icone.ico:.' src/desktop.py
@@ -11,4 +10,7 @@ productbuild --component dist/FabricaReceitas.app /Applications "dist/FabricaRec
 sudo installer -pkg "dist/FabricaReceitas-macOS-${arch}.pkg" -target /
 /Applications/FabricaReceitas.app/Contents/MacOS/FabricaReceitas --self-test "$RUNNER_TEMP/mac-selftest.json"
 python scripts/check_selftest.py "$RUNNER_TEMP/mac-selftest.json"
+/Applications/FabricaReceitas.app/Contents/MacOS/FabricaReceitas --ui-self-test "$RUNNER_TEMP/mac-ui-selftest.json"
+python -c 'import json,sys; d=json.load(open(sys.argv[1],encoding="utf-8")); assert d["aulas"]==12 and d["abertura_operacional"] and d["catalogo_isolado"]' "$RUNNER_TEMP/mac-ui-selftest.json"
+cp "$RUNNER_TEMP/mac-ui-selftest.json" dist/
 codesign --verify --deep --strict /Applications/FabricaReceitas.app
