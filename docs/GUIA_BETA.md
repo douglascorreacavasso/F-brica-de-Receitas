@@ -1,6 +1,6 @@
 # Guia de 5 minutos — beta tester
 
-**Não é necessário programar.** Abra a Fábrica de Receitas pelo menu Iniciar. A versão desktop usa uma janela própria; não abre Opera, Chrome ou Edge.
+**Não é necessário programar.** Abra a Fábrica de Receitas pelo menu Iniciar (Windows), menu de aplicativos (Linux) ou Applications (macOS). A versão desktop usa uma janela própria; não abre Opera, Chrome ou Edge.
 
 ## Seu primeiro teste
 
@@ -35,7 +35,7 @@ Abra **Criar receita** na barra lateral ou use **Voltar ao programa**. Selecione
 
 ## O que conferir antes de aprovar
 
-- O instalador abre uma janela própria do Windows diretamente em Criar receita; não existe aba nova de navegador nem tutorial obrigatório.
+- O instalador abre uma janela desktop própria diretamente em Criar receita; não existe aba nova de navegador nem tutorial obrigatório.
 - Clique nos dois botões superiores e retorne: os dados e o resultado da área de trabalho devem permanecer intactos.
 - O ícone violeta e dourado aparece na janela e na barra de tarefas.
 - A tela inicial é legível em 100%, 125% e 150% de escala do Windows. Teste também 900 × 650.

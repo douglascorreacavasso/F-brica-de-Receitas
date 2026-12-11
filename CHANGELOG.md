@@ -1,0 +1,16 @@
+# Histórico de versões
+
+## 35.0.0 — 2026-12-11
+- Raiz GitHub com index.html/index.js, três instaladores reais, verificação, documentação e workflow multiplataforma.
+- Provisionamento de dependências necessárias antes de executar os motores. Atualização preserva catálogo.
+- Mantém os 12 motores, aulas opcionais e oficina da V34.
+- Linux instalado e testado localmente; Windows PE compilado e macOS ZIP verificado estruturalmente. Builds autônomos e homologação Windows/macOS pendentes.
+
+## 34.0.0
+- Abertura direta na oficina; botões superiores de guia e modo aula, preservação da sessão.
+
+## 33.0.0
+- Interface desktop, 12 aulas e 18 conjuntos de cenários.
+
+## 29–32
+- Síntese, planejamento, refinamento, condições, composição, grafos, replanejamento e bancadas históricas. Consulte `docs/historico/`.

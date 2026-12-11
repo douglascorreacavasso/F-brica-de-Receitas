@@ -1,0 +1,11 @@
+mrc.py
+fabrica.py
+receitas_v30.py
+receitas_v31.py
+receitas_v32.py
+mfo.py
+mre.py
+meta.py
+mcr_melhorias.py
+mrc_v28_original.py
+10 arquivos centrais preservados byte a byte.

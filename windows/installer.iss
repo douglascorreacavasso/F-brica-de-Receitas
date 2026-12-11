@@ -1,7 +1,7 @@
 ﻿[Setup]
 AppId=FabricaDeReceitas.DouglasCavasso
 AppName=Fábrica de Receitas
-AppVersion=34.0.0
+AppVersion=35.0.0
 AppPublisher=Douglas Corrêa Cavasso
 AppPublisherURL=mailto:douglas.cavasso@opet.edu.br
 DefaultDirName={localappdata}\FabricaDeReceitas\autonomo

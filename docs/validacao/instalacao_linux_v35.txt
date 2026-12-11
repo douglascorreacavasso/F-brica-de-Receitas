@@ -1,0 +1,57 @@
+Fábrica de Receitas 35.0.0 | Linux
+{
+  "sintetizar": true,
+  "planejar": true,
+  "refinar": true,
+  "descobrir": true,
+  "acoes": true,
+  "condicionais": true,
+  "conformidade": true,
+  "decompor": true,
+  "parametricas": true,
+  "guardas_compostas": true,
+  "grafo": true,
+  "replanejar": true
+}
+Instalação concluída: /tmp/fabrica35-test.yxAMhI/data/FabricaDeReceitas/app-35.0.0/FabricaReceitas
+{
+  "sintetizar": true,
+  "planejar": true,
+  "refinar": true,
+  "descobrir": true,
+  "acoes": true,
+  "condicionais": true,
+  "conformidade": true,
+  "decompor": true,
+  "parametricas": true,
+  "guardas_compostas": true,
+  "grafo": true,
+  "replanejar": true
+}
+12/12 motores aprovados
+Fábrica de Receitas 35.0.0 | Linux
+{
+  "sintetizar": true,
+  "planejar": true,
+  "refinar": true,
+  "descobrir": true,
+  "acoes": true,
+  "condicionais": true,
+  "conformidade": true,
+  "decompor": true,
+  "parametricas": true,
+  "guardas_compostas": true,
+  "grafo": true,
+  "replanejar": true
+}
+Instalação concluída: /tmp/fabrica35-test.yxAMhI/data/FabricaDeReceitas/app-35.0.0/FabricaReceitas
+Reinstalação preservou catálogo.
+[Desktop Entry]
+Type=Application
+Name=Fábrica de Receitas
+Comment=Conhecimento procedural local
+Exec="/tmp/fabrica35-test.yxAMhI/data/FabricaDeReceitas/app-35.0.0/FabricaReceitas"
+Icon=/tmp/fabrica35-test.yxAMhI/data/FabricaDeReceitas/app-35.0.0/src/icone.png
+Terminal=false
+Categories=Education;Utility;
+StartupWMClass=FabricaReceitas

@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict');const {detect,packages}=require('../index.js');
+for(const [n,want] of [[{platform:'Win32',userAgent:'Windows NT 10.0'},'windows'],[{platform:'Linux x86_64',userAgent:'X11'},'linux'],[{platform:'MacIntel',userAgent:'Macintosh',maxTouchPoints:0},'macos'],[{userAgentData:{platform:'Windows'}},'windows'],[{userAgentData:{platform:'macOS'}},'macos'],[{userAgent:'Android; Linux'},'unsupported'],[{platform:'MacIntel',maxTouchPoints:5},'unsupported'],[{userAgent:'CrOS Linux'},'unsupported'],[{userAgent:'iPhone'},'unsupported'],[{},'unknown']]) assert.equal(detect(n),want);
+for(const p of Object.values(packages))assert(require('node:fs').existsSync(require('node:path').join(__dirname,'..',p.file)));
+console.log('10 detecções + 3 destinos reais aprovados');

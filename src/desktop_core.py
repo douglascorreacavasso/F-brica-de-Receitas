@@ -1,5 +1,5 @@
 """Contratos da interface desktop; usa os 12 motores existentes, sem HTTP."""
-import copy,json,os
+import copy,json,os,sys
 from pathlib import Path
 from fabrica import sintetizar,planejar,Catalogo
 from receitas_v30 import sintetizar_refinado,descobrir
@@ -9,7 +9,13 @@ ROOT=Path(__file__).resolve().parent
 MODOS=dict(zip('sintetizar planejar refinar descobrir acoes condicionais conformidade decompor parametricas guardas_compostas grafo replanejar'.split(),[sintetizar,planejar,sintetizar_refinado,descobrir,aprender_acoes,condicionais,conformidade,decompor,parametricas,guardas_compostas,grafo_receita,replanejar]))
 
 def catalogo():
-    base=Path(os.environ.get('LOCALAPPDATA',str(Path.home()/'.local'/'share')))/'FabricaDeReceitas'/'dados'
+    antigo=Path.home()/'.local'/'share'/'FabricaDeReceitas'/'dados'
+    if sys.platform=='darwin':
+        base=antigo if (antigo/'catalogo.sqlite3').exists() else Path.home()/'Library'/'Application Support'/'FabricaDeReceitas'/'dados'
+    elif sys.platform=='win32':
+        base=Path(os.environ.get('LOCALAPPDATA',str(Path.home()/'.local'/'share')))/'FabricaDeReceitas'/'dados'
+    else:
+        base=antigo if (antigo/'catalogo.sqlite3').exists() else Path(os.environ.get('XDG_DATA_HOME',str(Path.home()/'.local'/'share')))/'FabricaDeReceitas'/'dados'
     path=Path(os.environ.get('FABRICA_DADOS',str(base)));path.mkdir(parents=True,exist_ok=True)
     return Catalogo(path/'catalogo.sqlite3')
 

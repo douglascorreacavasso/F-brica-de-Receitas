@@ -12,3 +12,8 @@ resultados_locais/
 /windows/bootstrap/*.syso
 /windows/bootstrap/*.exe
 *.spec
+
+/build-icons/
+.DS_Store
+Thumbs.db
+.env

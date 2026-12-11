@@ -1,0 +1,3 @@
+7abf430e85b18047cf46c80cd9754cb49e195c4d5c3df29555d53685b94a01ec  FabricaReceitas-Setup-Windows-x64.exe
+7be4d1e567adc39aec1aed466140d4da0b6a2956359bc9405f1d59eb6f8850bd  FabricaReceitas-Setup-Linux.sh
+9590771da27847617c4b0229a7c722982ecc5b5a64d413119ce42d0689e4184c  FabricaReceitas-Setup-macOS.zip

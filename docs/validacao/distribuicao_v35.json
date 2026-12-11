@@ -1,0 +1,10 @@
+{
+  "raiz": 16,
+  "links_locais": 19,
+  "instaladores": 3,
+  "hashes": true,
+  "windows_PE32+_GUI_x64_icone_payload": true,
+  "linux_payload_fonte": true,
+  "macos_zip_icone_payload_fonte": true,
+  "observacao": "Auditoria estrutural; não substitui execução nativa."
+}

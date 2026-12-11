@@ -1,0 +1,3 @@
+# Operação desktop dos 12 motores: apenas biblioteca padrão Python >= 3.10.
+# Tcl/Tk e SQLite são providos pelo runtime/gerenciador de pacotes.
+# Motores experimentais e testes: requirements-dev.txt (NumPy/pytest).

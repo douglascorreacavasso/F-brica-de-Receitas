@@ -1,10 +1,4 @@
 @echo off
-cd /d "%~dp0"
-where py >nul 2>nul
-if errorlevel 1 goto python
-py -3 src\desktop.py
-if errorlevel 1 pause
-exit /b
-:python
-python src\desktop.py
-if errorlevel 1 pause
+setlocal
+set "APP=%LOCALAPPDATA%\FabricaDeReceitas\app-35.0.0\FabricaReceitas.exe"
+if exist "%APP%" (start "" "%APP%" --launch) else (start "" "%~dp0FabricaReceitas-Setup-Windows-x64.exe")

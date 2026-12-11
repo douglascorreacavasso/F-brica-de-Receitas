@@ -5,7 +5,7 @@ import tkinter as tk
 from tkinter import ttk,filedialog,messagebox
 from desktop_core import ROOT,MODOS,AULAS,cenario,processar,verificar,resumo,catalogo
 BG='#15131d'; SIDE='#1b1825'; CARD='#211e2d'; INSET='#15131d'; TEXT='#f4f0fa'; MUTED='#bdb5cc'; GOLD='#e5c27d'; PURPLE='#ac91e5'; GREEN='#94d6b2'; RED='#ffafad'; LINE='#40364f'
-VERSION='34.0.0'
+VERSION='35.0.0'
 
 def setup_identity():
     if sys.platform=='win32':
@@ -17,7 +17,7 @@ def dump(x):return json.dumps(x,ensure_ascii=False,indent=2,allow_nan=False)
 class App:
     def __init__(self,root):
         self.root=root;self.page=None;self.workspace=None;self.return_page='oficina';self.mode='sintetizar';self.step=0;self.variant=0;self.answer=tk.IntVar(value=-1);self.result=None;self.result_mode=None;self.progress={};self.history=[];self.busy=False;self.q=queue.Queue();self.generation=0
-        root.title('Fábrica de Receitas • V34');root.geometry('1360x820');root.minsize(900,650);root.configure(bg=BG)
+        root.title('Fábrica de Receitas • V35');root.geometry('1360x820');root.minsize(900,650);root.configure(bg=BG)
         try:
             self.icon=tk.PhotoImage(file=str(ROOT/'icone.png'));root.iconphoto(True,self.icon)
             if sys.platform=='win32':root.iconbitmap(str(ROOT/'icone.ico'))
@@ -33,7 +33,7 @@ class App:
         self.nav={}
         for key,name in [('oficina','Criar receita'),('catalogo','Catálogo local')]:
             self.nav[key]=self.btn(self.sidebar,name,lambda k=key:self.go(k),nav=True);self.nav[key].pack(fill='x',padx=12,pady=3)
-        foot=tk.Frame(self.sidebar,bg=SIDE);foot.pack(side='bottom',fill='x',padx=20,pady=18);self.label(foot,'●  LOCAL / OFFLINE',10,GREEN,True,bg=SIDE).pack(anchor='w');self.label(foot,'V34 • Douglas Cavasso\nContato no manual',9,MUTED,bg=SIDE,wrap=165).pack(anchor='w',pady=(8,0))
+        foot=tk.Frame(self.sidebar,bg=SIDE);foot.pack(side='bottom',fill='x',padx=20,pady=18);self.label(foot,'●  LOCAL / OFFLINE',10,GREEN,True,bg=SIDE).pack(anchor='w');self.label(foot,'V35 • Douglas Cavasso\nContato no manual',9,MUTED,bg=SIDE,wrap=165).pack(anchor='w',pady=(8,0))
         right=tk.Frame(self.shell,bg=BG);right.pack(side='left',fill='both',expand=True)
         top=tk.Frame(right,bg=SIDE,highlightbackground=LINE,highlightthickness=1);top.pack(fill='x',padx=18,pady=(16,10))
         self.heading=self.label(top,'',17,TEXT,True,bg=SIDE);self.heading.pack(side='left',padx=15,pady=12)
@@ -263,5 +263,5 @@ def main():
         for m in MODOS:
             d,_=cenario(m);out[m]=verificar(m,d,processar(m,d))
         Path(args.self_test).write_text(dump(out),encoding='utf-8');return 0 if all(out.values()) else 1
-    setup_identity();root=tk.Tk();App(root);root.mainloop();return 0
+    setup_identity();root=tk.Tk(className='FabricaReceitas');App(root);root.mainloop();return 0
 if __name__=='__main__':sys.exit(main())
