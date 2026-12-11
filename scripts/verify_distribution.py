@@ -8,14 +8,18 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 for line in (R/'SHA256SUMS.txt').read_text(encoding='utf-8').splitlines():
  h,n=line.split();assert n in N and sha((R/n).read_bytes())==h
 assert len((R/'SHA256SUMS.txt').read_text(encoding='utf-8').splitlines())==3
-required=['index.html','index.js','README.md','INSTALL.md','AUTHORS.md','NOTICE.md','SECURITY.md','CHANGELOG.md','CONTRIBUTING.md','VERSION','.gitignore','.nojekyll','.github/workflows/distribuicao.yml','VERIFICAR_WINDOWS.bat','VERIFICAR_LINUX.sh','VERIFICAR_MACOS.command']
+required=['index.html','index.en.html','index.js','README.en.md','documentos/MANUAL.md','RELEASE_HOLD.md','README.md','INSTALL.md','AUTHORS.md','NOTICE.md','SECURITY.md','CHANGELOG.md','CONTRIBUTING.md','VERSION','.gitignore','.nojekyll','.github/workflows/distribuicao.yml','VERIFICAR_WINDOWS.bat','VERIFICAR_LINUX.sh','VERIFICAR_MACOS.command']
 assert all((R/f).is_file() for f in required)
 class Links(HTMLParser):
  def __init__(self):super().__init__();self.links=[]
  def handle_starttag(self,tag,attrs):
   for k,v in attrs:
    if k in ('href','src') and v and not v.startswith(('#','mailto:','http:','https:')):self.links.append(v)
-p=Links();p.feed((R/'index.html').read_text(encoding='utf-8'));assert all((R/link.split('#')[0]).is_file() for link in p.links);assert not (set(N)&set(p.links)), 'Instalador legado exposto durante bloqueio'
+p=Links()
+for page in ('index.html','index.en.html'):
+ p.feed((R/page).read_text(encoding='utf-8'))
+assert all((R/link.split('#')[0]).is_file() for link in p.links)
+assert not (set(N)&set(p.links)), 'Instalador legado exposto durante bloqueio'
 exe=(R/N[0]).read_bytes();assert exe[:2]==b'MZ';pe=struct.unpack_from('<I',exe,60)[0];assert exe[pe:pe+4]==b'PE\0\0';assert struct.unpack_from('<H',exe,pe+4)[0]==0x8664;assert struct.unpack_from('<H',exe,pe+24)[0]==0x20b;assert struct.unpack_from('<H',exe,pe+24+68)[0]==2;assert b'.rsrc\0\0\0' in exe;assert (R/'assets/icone.png').read_bytes() in exe
 # Locate the embedded archive directly in the PE, even on a Git checkout that
 # omits the generated payload.zip. The end-of-central-directory record fixes its start.
