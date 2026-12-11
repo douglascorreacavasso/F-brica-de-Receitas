@@ -1,4 +1,7 @@
 @echo off
 setlocal
-set "APP=%LOCALAPPDATA%\FabricaDeReceitas\app-35.0.0\FabricaReceitas.exe"
-if exist "%APP%" (start "" "%APP%" --launch) else (start "" "%~dp0FabricaReceitas-Setup-Windows-x64.exe")
+echo Distribuicao bloqueada para homologacao.
+echo O instalador anterior nao sera iniciado automaticamente.
+echo Consulte RELEASE_HOLD.md e docs\VALIDACAO.md.
+pause
+exit /b 1
