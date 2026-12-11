@@ -18,7 +18,8 @@ try {
   $ui=Join-Path $dir 'ui-selftest.json'
   $p=Start-Process $exe -ArgumentList "--ui-self-test `"$ui`"" -PassThru
   if (!$p.WaitForExit(120000)) {$p.Kill();throw 'Autoteste gráfico excedeu limite'}
-  if ($p.ExitCode -ne 0 -or !(Test-Path $ui)) {throw 'Autoteste gráfico falhou'}
+  if (Test-Path $ui) { Copy-Item $ui (Join-Path (Resolve-Path dist) 'windows-ui-selftest.json') }
+  if ($p.ExitCode -ne 0 -or !(Test-Path $ui)) { if (Test-Path $ui) {Get-Content $ui -Raw -Encoding UTF8 | Write-Host}; throw 'Autoteste gráfico falhou' }
   $r=Get-Content $ui -Raw -Encoding UTF8 | ConvertFrom-Json
   if ($r.aulas -ne 12 -or !$r.abertura_operacional -or !$r.catalogo_isolado -or !$r.rascunho_e_resultado_preservados) {throw 'Regressão gráfica'}
   Copy-Item $ui (Join-Path (Resolve-Path dist) 'windows-ui-selftest.json')
