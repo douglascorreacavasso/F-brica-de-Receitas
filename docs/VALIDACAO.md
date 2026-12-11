@@ -2,6 +2,25 @@
 
 **Revisão de desenvolvimento: 11/12/2026. V35 permanece bloqueada para distribuição final.**
 
+## Rodada nativa 2 — correção de layout (11/12/2026)
+
+Execução [48806624434](https://github.com/douglascorreacavasso/F-brica-de-Receitas/actions/runs/48806624434), commit 104fe1c39168fb213734bda23c150f56cff12bc3, concluída com falha global:
+
+| Plataforma | Resultado desta execução | Evidência |
+|---|---|---|
+| Linux amd64 | APROVADO no runner de CI | 42 testes, 12 aulas, DEB instalado, reinstalled e removido, catálogo preservado; artefato 16534239060. |
+| macOS Intel | APROVADO no runner de CI | 42 testes, 12 aulas, PKG instalado e reinstalado, catálogo preservado e assinatura ad hoc verificada; artefato 16535989110. |
+| Windows x64 | REPROVADO | 42 testes passaram; smoke gráfico falhou em desktop_smoke.py:40; build do EXE não executado. |
+| macOS Apple Silicon | REPROVADO | 42 testes passaram; mesmo erro de geometria; build do PKG não executado. |
+
+Causa observável: a asserção exigia largura da área de trabalho maior que 880 pixels logo após solicitar uma janela de 1360x820, sem considerar resolução/limites do gerenciador de janelas ou atraso de redimensionamento. A largura real não foi registrada na primeira execução, portanto não se afirma uma resolução específica.
+
+Correção: ajuste do tamanho inicial e mínimo à tela, cabeçalho reorganizável, opções de aula com quebra de linha adaptativa e testes com estabilização da geometria e verificação da posição, largura, visibilidade dos controles e disposição efetiva dos painéis. Diagnósticos de falha do binário gráfico são gravados em JSON.
+
+Validação local complementar da correção de geometria, aplicada sobre uma cópia V35: Xvfb 800x600, 1024x768 e 1600x900, 3/3 sessões gráficas com as 12 aulas e 6 pedidos de redimensionamento. Em 1600x900, os dois painéis passaram de colunas a empilhados; em telas pequenas ficaram empilhados. Esta validação local da lógica de layout não é uma reexecução byte a byte do checkout remoto completo nem substitui Windows/macOS.
+
+Uma nova execução do pipeline foi configurada para verificar o código corrigido, incluindo os três tamanhos Linux. Seu resultado deve ser consultado em Actions; nenhum pacote dessa rodada está aprovado antecipadamente. Runners de CI têm ferramentas pré-instaladas e não substituem máquinas limpas, assinatura/notarização, atualização real entre versões e rollback.
+
 ## Evidências da revisão do protocolo universal
 
 | Requisito | Estado | Evidência / limite |
