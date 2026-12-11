@@ -53,5 +53,4 @@ python scripts/qa_catalog.py check $qa
 if ($LASTEXITCODE -ne 0) {throw 'Dados alterados na desinstalação'}
 if (Test-Path (Join-Path $dir 'FabricaReceitas.exe')) {throw 'Executável permaneceu após desinstalação'}
 Copy-Item "$qa\*.log" dist/ -ErrorAction SilentlyContinue
-$hash=(Get-FileHash $setup -Algorithm SHA256).Hash.ToLower()
-"$hash  FabricaReceitas-Setup.exe" | Set-Content dist/SHA256SUMS.txt -Encoding ascii
+@($setup,(Resolve-Path dist/FabricaReceitas-Portable-Windows-x64.zip).Path) | ForEach-Object { $h=(Get-FileHash $_ -Algorithm SHA256).Hash.ToLower(); "$h  $(Split-Path $_ -Leaf)" } | Set-Content dist/SHA256SUMS.txt -Encoding ascii
