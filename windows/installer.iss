@@ -16,11 +16,15 @@ UninstallDisplayIcon={app}\FabricaReceitas.exe
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+SetupLogging=yes
+CloseApplications=yes
+RestartApplications=no
 DisableProgramGroupPage=yes
 [Languages]
 Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
+Name: "english"; MessagesFile: "compiler:Default.isl"
 [Tasks]
-Name: "desktopicon"; Description: "Criar atalho na área de trabalho"; Flags: unchecked
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 [Files]
 Source: "..\dist\FabricaReceitas\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\docs\INSTALACAO.md"; DestDir: "{app}"; Flags: ignoreversion
@@ -28,4 +32,4 @@ Source: "..\docs\INSTALACAO.md"; DestDir: "{app}"; Flags: ignoreversion
 Name: "{group}\Fábrica de Receitas"; Filename: "{app}\FabricaReceitas.exe"; AppUserModelID: "DouglasCavasso.FabricaReceitas.Desktop"
 Name: "{autodesktop}\Fábrica de Receitas"; Filename: "{app}\FabricaReceitas.exe"; AppUserModelID: "DouglasCavasso.FabricaReceitas.Desktop"; Tasks: desktopicon
 [Run]
-Filename: "{app}\FabricaReceitas.exe"; Description: "Abrir Fábrica de Receitas"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\FabricaReceitas.exe"; Description: "{cm:LaunchProgram,Fábrica de Receitas}"; Flags: nowait postinstall skipifsilent
