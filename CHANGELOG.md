@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## V35 — revisão interna de homologação, 2026-12-11 (sem release)
+- Protocolo universal aplicado à distribuição: downloads legados e publicação automática bloqueados.
+- Páginas PT-BR/EN com seletor de idioma e manual consolidado; README em inglês; traduções integrais do desktop ainda pendentes.
+- Tooltips contextuais e teste gráfico no próprio pacote; preservados oficina, catálogo e 12 motores/aulas.
+- CI nativa com pacote portátil Windows, testes dos instalados, reinstalação, dados e remoção quando disponível; evidências e hashes.
+- Testes locais: 42 regressões, 12 motores, 12 aulas e verificação de catálogo isolado; homologação em máquinas limpas ainda não aprovada.
+
 ## 35.0.0 — 2026-12-11
 - Raiz GitHub com index.html/index.js, três instaladores reais, verificação, documentação e workflow multiplataforma.
 - Provisionamento de dependências necessárias antes de executar os motores. Atualização preserva catálogo.
