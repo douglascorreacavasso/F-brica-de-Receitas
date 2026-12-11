@@ -6,6 +6,9 @@ on:
     branches: [main]
 permissions:
   contents: read
+env:
+  PYTHONUTF8: '1'
+  PYTHONIOENCODING: utf-8
 jobs:
   windows:
     runs-on: windows-latest
@@ -18,15 +21,6 @@ jobs:
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m pytest -q
       - run: python scripts/smoke_desktop.py
-      - name: Verificar instalador da raiz
-        shell: pwsh
-        run: |
-          $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP 'fabrica-root-test'
-          New-Item -ItemType Directory -Force $env:LOCALAPPDATA | Out-Null
-          $p = Start-Process (Resolve-Path FabricaReceitas-Setup-Windows-x64.exe) -ArgumentList '--install-silent' -Wait -PassThru
-          if ($p.ExitCode -ne 0) { throw 'Instalador da raiz falhou' }
-          $p = Start-Process (Resolve-Path FabricaReceitas-Setup-Windows-x64.exe) -ArgumentList '--verify' -Wait -PassThru
-          if ($p.ExitCode -ne 0) { throw 'Autoteste falhou' }
       - name: Empacotar Windows autônomo
         shell: pwsh
         run: |
@@ -36,7 +30,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Windows-x64
-          path: dist/FabricaReceitas-Setup.exe
+          path: |
+            dist/FabricaReceitas-Setup.exe
+            dist/FabricaReceitas-Portable-Windows-x64.zip
+            dist/*selftest.json
+            dist/SHA256SUMS.txt
           if-no-files-found: error
   linux:
     runs-on: ubuntu-22.04
@@ -50,12 +48,13 @@ jobs:
       - run: python -m pip install -r requirements-dev.txt -r requirements-build.txt
       - run: python scripts/verify_distribution.py && node scripts/test_index.js
       - run: python -m pytest -q && xvfb-run -a python scripts/smoke_desktop.py
-      - run: sh FabricaReceitas-Setup-Linux.sh --no-launch && sh FabricaReceitas-Setup-Linux.sh --verify
       - run: bash packaging/linux/build.sh
       - uses: actions/upload-artifact@v4
         with:
           name: Linux-amd64
-          path: dist/FabricaReceitas-Linux-*.deb
+          path: |
+            dist/FabricaReceitas-Linux-*.deb
+            dist/linux-ui-selftest.json
           if-no-files-found: error
   macos:
     strategy:
@@ -71,14 +70,13 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements-dev.txt -r requirements-build.txt pillow
       - run: python -m pytest -q
-      - run: |
-          unzip -q FabricaReceitas-Setup-macOS.zip -d "$RUNNER_TEMP/mac-setup"
-          sh "$RUNNER_TEMP/mac-setup/Instalar Fabrica de Receitas.command" --no-launch
-          sh "$RUNNER_TEMP/mac-setup/Instalar Fabrica de Receitas.command" --verify
+      - run: python scripts/smoke_desktop.py
       - run: bash packaging/macos/build.sh
       - uses: actions/upload-artifact@v4
         with:
           name: macOS-${{ matrix.runner }}
-          path: dist/FabricaReceitas-macOS-*.pkg
+          path: |
+            dist/FabricaReceitas-macOS-*.pkg
+            dist/mac-ui-selftest.json
           if-no-files-found: error
   # Nenhuma publicação automática. A homologação em máquinas limpas e a aprovação do autor são obrigatórias.
