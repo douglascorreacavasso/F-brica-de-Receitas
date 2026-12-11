@@ -298,7 +298,13 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--self-test',metavar='ARQUIVO');p.add_argument('--ui-self-test',metavar='ARQUIVO');args=p.parse_args()
     if args.ui_self_test:
         from desktop_smoke import run_ui
-        setup_identity();out=run_ui(App,tk);Path(args.ui_self_test).write_text(dump(out),encoding='utf-8');return 0
+        setup_identity()
+        try:
+            out=run_ui(App,tk)
+        except Exception:
+            Path(args.ui_self_test).write_text(dump({'aprovado':False,'erro':traceback.format_exc()}),encoding='utf-8')
+            return 1
+        Path(args.ui_self_test).write_text(dump(out),encoding='utf-8');return 0
     if args.self_test:
         out={}
         for m in MODOS:
