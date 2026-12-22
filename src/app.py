@@ -6,6 +6,7 @@ from fabrica import sintetizar,planejar,Catalogo
 from receitas_v30 import sintetizar_refinado,descobrir
 from receitas_v31 import aprender_acoes,condicionais,conformidade,decompor
 from receitas_v32 import parametricas,guardas_compostas,grafo_receita,replanejar
+from receitas_aprendizado import aprender_prior
 ROOT=Path(__file__).resolve().parent; TOKEN=secrets.token_urlsafe(32)
 DEFAULT_DATA=Path(os.environ.get('LOCALAPPDATA',str(Path.home()/'.local'/'share')))/'FabricaDeReceitas'/'dados'
 DATA=Path(os.environ.get('FABRICA_DADOS',str(DEFAULT_DATA)));  DATA.mkdir(parents=True,exist_ok=True)
@@ -26,7 +27,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             n=int(self.headers.get('Content-Length','0'))
             if not 0<n<=2_000_000: return self.send(413,{'erro':'Tamanho inválido'})
-            d=json.loads(self.rfile.read(n),parse_constant=lambda x: (_ for _ in ()).throw(ValueError('Número não finito'))); fn={'/api/sintetizar':sintetizar,'/api/planejar':planejar,'/api/refinar':sintetizar_refinado,'/api/descobrir':descobrir,'/api/acoes':aprender_acoes,'/api/condicionais':condicionais,'/api/conformidade':conformidade,'/api/decompor':decompor,'/api/parametricas':parametricas,'/api/guardas_compostas':guardas_compostas,'/api/grafo':grafo_receita,'/api/replanejar':replanejar}.get(self.path)
+            d=json.loads(self.rfile.read(n),parse_constant=lambda x: (_ for _ in ()).throw(ValueError('Número não finito'))); fn={'/api/sintetizar':sintetizar,'/api/planejar':planejar,'/api/refinar':sintetizar_refinado,'/api/descobrir':descobrir,'/api/acoes':aprender_acoes,'/api/condicionais':condicionais,'/api/conformidade':conformidade,'/api/decompor':decompor,'/api/parametricas':parametricas,'/api/guardas_compostas':guardas_compostas,'/api/grafo':grafo_receita,'/api/replanejar':replanejar,'/api/aprender_prior':aprender_prior}.get(self.path)
             if not fn: return self.send(404,{'erro':'Rota não encontrada'})
             r=fn(d)
             if r.get('estado_publicacao')=='candidato': r['catalogo_id']=CAT.salvar(r)

@@ -111,9 +111,13 @@ def replanejar(d):
         if not (p|n|add|rem)<=u or p&n or add&rem:raise ValueError('Fatos desconhecidos ou efeitos conflitantes')
         if name not in blocked:actions.append((name,cost,p,n,add,rem))
     if not blocked<=used:raise ValueError('Ação bloqueada desconhecida')
-    q=[(0,(),initial)]; best={initial:0}; expanded=0
+    prefs={}
+    if 'prior_navegacao' in d:
+        from receitas_aprendizado import weights
+        prefs=weights(d['prior_navegacao'],d)
+    q=[(0,0,(),initial)]; best={initial:0}; expanded=0
     while q:
-        cost,path,s=heappop(q)
+        cost,rank,path,s=heappop(q)
         if best[s]!=cost:continue
         if all((k in s)==v for k,v in goal.items()):
             return {**envelope(d,'replanejamento'),'estado':'plano_encontrado','passos':list(path),'custo':cost,'estado_final':{k:k in s for k in sorted(u)},'expansoes':expanded}
@@ -124,5 +128,5 @@ def replanejar(d):
                 nxt=(s-rem)|add; nc=cost+c
                 if nc<best.get(nxt,float('inf')):
                     if len(best)>=50000 and nxt not in best:return {**envelope(d,'replanejamento'),'estado':'busca_incompleta','expansoes':expanded,'motivo':'limite de estados'}
-                    best[nxt]=nc;heappush(q,(nc,path+(name,),nxt))
+                    best[nxt]=nc;heappush(q,(nc,rank-prefs.get(name,0),path+(name,),nxt))
     return {**envelope(d,'replanejamento'),'estado':'sem_plano_no_modelo','expansoes':expanded}
