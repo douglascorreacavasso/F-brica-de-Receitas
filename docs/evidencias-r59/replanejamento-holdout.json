@@ -1,0 +1,263 @@
+{
+  "train": 4,
+  "holdout": 72,
+  "families": {
+    "retencao": {
+      "8": {
+        "nativo": {
+          "found": 8,
+          "inconclusive": 10,
+          "expansions": 133,
+          "no_plan": 0
+        },
+        "aprendido": {
+          "found": 15,
+          "inconclusive": 3,
+          "expansions": 82,
+          "no_plan": 0
+        },
+        "regra_relevancia": {
+          "found": 16,
+          "inconclusive": 2,
+          "expansions": 82,
+          "no_plan": 0
+        }
+      },
+      "24": {
+        "nativo": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 174,
+          "no_plan": 0
+        },
+        "aprendido": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 105,
+          "no_plan": 0
+        },
+        "regra_relevancia": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 87,
+          "no_plan": 0
+        }
+      },
+      "8192": {
+        "nativo": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 174,
+          "no_plan": 0
+        },
+        "aprendido": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 105,
+          "no_plan": 0
+        },
+        "regra_relevancia": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 87,
+          "no_plan": 0
+        }
+      }
+    },
+    "troca": {
+      "8": {
+        "nativo": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 91,
+          "no_plan": 0
+        },
+        "aprendido": {
+          "found": 7,
+          "inconclusive": 11,
+          "expansions": 133,
+          "no_plan": 0
+        },
+        "regra_relevancia": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 91,
+          "no_plan": 0
+        }
+      },
+      "24": {
+        "nativo": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 91,
+          "no_plan": 0
+        },
+        "aprendido": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 164,
+          "no_plan": 0
+        },
+        "regra_relevancia": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 91,
+          "no_plan": 0
+        }
+      },
+      "8192": {
+        "nativo": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 91,
+          "no_plan": 0
+        },
+        "aprendido": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 164,
+          "no_plan": 0
+        },
+        "regra_relevancia": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 91,
+          "no_plan": 0
+        }
+      }
+    },
+    "nomes_ineditos": {
+      "8": {
+        "nativo": {
+          "found": 12,
+          "inconclusive": 6,
+          "expansions": 121,
+          "no_plan": 0
+        },
+        "aprendido": {
+          "found": 12,
+          "inconclusive": 6,
+          "expansions": 121,
+          "no_plan": 0
+        },
+        "regra_relevancia": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 65,
+          "no_plan": 0
+        }
+      },
+      "24": {
+        "nativo": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 135,
+          "no_plan": 0
+        },
+        "aprendido": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 135,
+          "no_plan": 0
+        },
+        "regra_relevancia": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 65,
+          "no_plan": 0
+        }
+      },
+      "8192": {
+        "nativo": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 135,
+          "no_plan": 0
+        },
+        "aprendido": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 135,
+          "no_plan": 0
+        },
+        "regra_relevancia": {
+          "found": 18,
+          "inconclusive": 0,
+          "expansions": 65,
+          "no_plan": 0
+        }
+      }
+    },
+    "contingencia": {
+      "8": {
+        "nativo": {
+          "found": 12,
+          "inconclusive": 6,
+          "expansions": 109,
+          "no_plan": 0
+        },
+        "aprendido": {
+          "found": 7,
+          "inconclusive": 11,
+          "expansions": 134,
+          "no_plan": 0
+        },
+        "regra_relevancia": {
+          "found": 12,
+          "inconclusive": 6,
+          "expansions": 109,
+          "no_plan": 0
+        }
+      },
+      "24": {
+        "nativo": {
+          "found": 12,
+          "inconclusive": 6,
+          "expansions": 205,
+          "no_plan": 0
+        },
+        "aprendido": {
+          "found": 12,
+          "inconclusive": 6,
+          "expansions": 242,
+          "no_plan": 0
+        },
+        "regra_relevancia": {
+          "found": 12,
+          "inconclusive": 6,
+          "expansions": 205,
+          "no_plan": 0
+        }
+      },
+      "8192": {
+        "nativo": {
+          "found": 12,
+          "inconclusive": 0,
+          "expansions": 2413,
+          "no_plan": 6
+        },
+        "aprendido": {
+          "found": 12,
+          "inconclusive": 0,
+          "expansions": 2450,
+          "no_plan": 6
+        },
+        "regra_relevancia": {
+          "found": 12,
+          "inconclusive": 0,
+          "expansions": 2413,
+          "no_plan": 6
+        }
+      }
+    }
+  },
+  "learned_vs_native_status_changes": {
+    "retencao": 7,
+    "troca": 11,
+    "nomes_ineditos": 0,
+    "contingencia": 5
+  },
+  "same_guards_and_budgets": true,
+  "cost_and_replay_failures": 0,
+  "scope": "synthetic; strong comparator deterministic relevance, same tie-break implementation"
+}
