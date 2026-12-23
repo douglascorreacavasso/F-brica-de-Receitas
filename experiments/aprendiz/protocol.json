@@ -1,0 +1,10 @@
+{
+ "scope":"artificial complete boolean states, symbolic annotations only, no execution",
+ "dev_families":["dev_chain","dev_interlock"],
+ "holdout_families":{"supported":["fork_join","remove_token","negative_guard"],"must_abstain":["unseen_state","ambiguous_pair","validation_conflict","unreachable"]},
+ "variants_each_family":4,
+ "comparison":{"A":"manual partial state model from first success per action, exact before/after","B":"APRENDIZ original + validation guard + exact positive witnesses + alternative graph review","C_raw":"unmodified APRENDIZ plan","C_native":"full Fábrica model and replanejar, with original full negative guards"},
+ "gate":{"B_correct_supported_at_least":10,"B_gain_over_A_at_least":4,"B_wrong_proposals":0,"B_abstains_all_unsupported":true,"B_revised_guard_case_at_least":1},
+ "split":"train and validation disjoint by action + full pre-state; dev and holdout separate structural families. Complete enumerated synthetic transitions except intentional omissions/conflicts. Four initial nuisance-state combinations per family; counted as scenarios, not independent algorithm families. No holdout tuning.",
+ "no_claim":"not universal learning, no execution, no claim independent of Receitas v31/v32, no promotion"
+}

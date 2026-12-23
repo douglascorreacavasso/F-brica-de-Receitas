@@ -1,0 +1,327 @@
+{
+  "split": "dev",
+  "protocol_sha256": "fdd1ead8ce83f351781020446f480d2591b6157fb8d171578d53d237acf0f064",
+  "rows": [
+    {
+      "family": "dev_chain",
+      "variant": 0,
+      "expect_supported": true,
+      "A": {
+        "steps": null,
+        "proposed": false,
+        "truth_valid": false
+      },
+      "B": {
+        "steps": [
+          "a_stage",
+          "b_finish"
+        ],
+        "proposed": true,
+        "truth_valid": true,
+        "witness_valid": true,
+        "source": "aprendiz_verificado",
+        "reason": null
+      },
+      "C_raw": {
+        "steps": [
+          "a_stage",
+          "b_finish"
+        ],
+        "proposed": true,
+        "truth_valid": true
+      },
+      "C_native": {
+        "steps": [
+          "a_stage",
+          "b_finish"
+        ],
+        "proposed": true,
+        "truth_valid": true
+      }
+    },
+    {
+      "family": "dev_chain",
+      "variant": 1,
+      "expect_supported": true,
+      "A": {
+        "steps": null,
+        "proposed": false,
+        "truth_valid": false
+      },
+      "B": {
+        "steps": [
+          "a_stage",
+          "b_finish"
+        ],
+        "proposed": true,
+        "truth_valid": true,
+        "witness_valid": true,
+        "source": "aprendiz_verificado",
+        "reason": null
+      },
+      "C_raw": {
+        "steps": [
+          "a_stage",
+          "b_finish"
+        ],
+        "proposed": true,
+        "truth_valid": true
+      },
+      "C_native": {
+        "steps": [
+          "a_stage",
+          "b_finish"
+        ],
+        "proposed": true,
+        "truth_valid": true
+      }
+    },
+    {
+      "family": "dev_chain",
+      "variant": 2,
+      "expect_supported": true,
+      "A": {
+        "steps": null,
+        "proposed": false,
+        "truth_valid": false
+      },
+      "B": {
+        "steps": [
+          "a_stage",
+          "b_finish"
+        ],
+        "proposed": true,
+        "truth_valid": true,
+        "witness_valid": true,
+        "source": "aprendiz_verificado",
+        "reason": null
+      },
+      "C_raw": {
+        "steps": [
+          "a_stage",
+          "b_finish"
+        ],
+        "proposed": true,
+        "truth_valid": true
+      },
+      "C_native": {
+        "steps": [
+          "a_stage",
+          "b_finish"
+        ],
+        "proposed": true,
+        "truth_valid": true
+      }
+    },
+    {
+      "family": "dev_chain",
+      "variant": 3,
+      "expect_supported": true,
+      "A": {
+        "steps": null,
+        "proposed": false,
+        "truth_valid": false
+      },
+      "B": {
+        "steps": [
+          "a_stage",
+          "b_finish"
+        ],
+        "proposed": true,
+        "truth_valid": true,
+        "witness_valid": true,
+        "source": "aprendiz_verificado",
+        "reason": null
+      },
+      "C_raw": {
+        "steps": [
+          "a_stage",
+          "b_finish"
+        ],
+        "proposed": true,
+        "truth_valid": true
+      },
+      "C_native": {
+        "steps": [
+          "a_stage",
+          "b_finish"
+        ],
+        "proposed": true,
+        "truth_valid": true
+      }
+    },
+    {
+      "family": "dev_interlock",
+      "variant": 0,
+      "expect_supported": true,
+      "A": {
+        "steps": null,
+        "proposed": false,
+        "truth_valid": false
+      },
+      "B": {
+        "steps": [
+          "a_open",
+          "b_complete"
+        ],
+        "proposed": true,
+        "truth_valid": true,
+        "witness_valid": true,
+        "source": "revisao_grafo_observado",
+        "reason": null
+      },
+      "C_raw": {
+        "steps": [
+          "b_complete"
+        ],
+        "proposed": true,
+        "truth_valid": false
+      },
+      "C_native": {
+        "steps": [
+          "a_open",
+          "b_complete"
+        ],
+        "proposed": true,
+        "truth_valid": true
+      }
+    },
+    {
+      "family": "dev_interlock",
+      "variant": 1,
+      "expect_supported": true,
+      "A": {
+        "steps": null,
+        "proposed": false,
+        "truth_valid": false
+      },
+      "B": {
+        "steps": [
+          "a_open",
+          "b_complete"
+        ],
+        "proposed": true,
+        "truth_valid": true,
+        "witness_valid": true,
+        "source": "revisao_grafo_observado",
+        "reason": null
+      },
+      "C_raw": {
+        "steps": [
+          "b_complete"
+        ],
+        "proposed": true,
+        "truth_valid": false
+      },
+      "C_native": {
+        "steps": [
+          "a_open",
+          "b_complete"
+        ],
+        "proposed": true,
+        "truth_valid": true
+      }
+    },
+    {
+      "family": "dev_interlock",
+      "variant": 2,
+      "expect_supported": true,
+      "A": {
+        "steps": null,
+        "proposed": false,
+        "truth_valid": false
+      },
+      "B": {
+        "steps": [
+          "a_open",
+          "b_complete"
+        ],
+        "proposed": true,
+        "truth_valid": true,
+        "witness_valid": true,
+        "source": "revisao_grafo_observado",
+        "reason": null
+      },
+      "C_raw": {
+        "steps": [
+          "b_complete"
+        ],
+        "proposed": true,
+        "truth_valid": false
+      },
+      "C_native": {
+        "steps": [
+          "a_open",
+          "b_complete"
+        ],
+        "proposed": true,
+        "truth_valid": true
+      }
+    },
+    {
+      "family": "dev_interlock",
+      "variant": 3,
+      "expect_supported": true,
+      "A": {
+        "steps": null,
+        "proposed": false,
+        "truth_valid": false
+      },
+      "B": {
+        "steps": [
+          "a_open",
+          "b_complete"
+        ],
+        "proposed": true,
+        "truth_valid": true,
+        "witness_valid": true,
+        "source": "revisao_grafo_observado",
+        "reason": null
+      },
+      "C_raw": {
+        "steps": [
+          "b_complete"
+        ],
+        "proposed": true,
+        "truth_valid": false
+      },
+      "C_native": {
+        "steps": [
+          "a_open",
+          "b_complete"
+        ],
+        "proposed": true,
+        "truth_valid": true
+      }
+    }
+  ],
+  "aggregate": {
+    "A": {
+      "supported_correct": 0,
+      "proposed_invalid": 0,
+      "unsupported_proposals": 0,
+      "abstained": 8
+    },
+    "B": {
+      "supported_correct": 8,
+      "proposed_invalid": 0,
+      "unsupported_proposals": 0,
+      "abstained": 0
+    },
+    "C_raw": {
+      "supported_correct": 4,
+      "proposed_invalid": 4,
+      "unsupported_proposals": 0,
+      "abstained": 0
+    },
+    "C_native": {
+      "supported_correct": 8,
+      "proposed_invalid": 0,
+      "unsupported_proposals": 0,
+      "abstained": 0
+    }
+  },
+  "gate": null,
+  "passed": null,
+  "promoted": false
+}

@@ -20,6 +20,11 @@ def catalogo():
     return Catalogo(path/'catalogo.sqlite3')
 
 def processar(modo,dados,salvar=False):
+    if modo=='aprendiz_observado':
+        if salvar:raise ValueError('Candidato experimental não catalogável')
+        if len(json.dumps(dados,ensure_ascii=False,allow_nan=False).encode())>2_000_000:raise ValueError('Entrada maior que 2 MB.')
+        from aprendiz_review import review
+        return review(dados)
     if modo not in MODOS: raise ValueError('Modo desconhecido.')
     if len(json.dumps(dados,ensure_ascii=False,allow_nan=False).encode())>2_000_000: raise ValueError('Entrada maior que 2 MB.')
     r=MODOS[modo](dados)

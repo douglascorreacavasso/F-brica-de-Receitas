@@ -1,0 +1,26 @@
+{
+  "motor.py": {
+    "blob": "3a560ff0f73d1ad6bc56332243b1724a4718d43f",
+    "source_sha256": "cf68caca3297552115b79785a62710880aa508a3d78b1e21664bd1a9f346bbbb",
+    "repacked_sha256": "940ad1742bdb70174ec1c0a1918dfdfa8909fa53af9f6eec1f0e8006e050d5d5",
+    "change": "only package relative imports"
+  },
+  "p_ver.py": {
+    "blob": "1930e3c419b5b218fe23863d4861d90a6b0f6e0c",
+    "source_sha256": "f61911b2cb01eac69194df561d4ca12b568341c7d95b7af8704baec0b64b3a18",
+    "repacked_sha256": "53c1f68c4ee1d68d49938eb14569e72e87ed58a2928490b6b958356f534efd05",
+    "change": "only package relative imports"
+  },
+  "p_plano.py": {
+    "blob": "54b2b7c39f137c858484c0a2e127c960eca0d99a",
+    "source_sha256": "4da51947e42f94bc1bbdc1dc2f81c3cd33d7b4e05d456c33e71916eb7d305d78",
+    "repacked_sha256": "646afd9e8c624ff9f49b14aa91bbd75a41ba8969cb16d0114be0ca7d5c3dbd4c",
+    "change": "only package relative imports"
+  },
+  "p_base.py": {
+    "blob": "6db8453fa454d625d036c9e806d459b0058498e5",
+    "source_sha256": "b9760ea89156c55097f77eef953a88cba55f91ef817d9c2dbb90a9eb133c21b6",
+    "repacked_sha256": "b9760ea89156c55097f77eef953a88cba55f91ef817d9c2dbb90a9eb133c21b6",
+    "change": "none"
+  }
+}
