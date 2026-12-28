@@ -7,7 +7,7 @@ from tkinter import ttk,filedialog,messagebox
 from desktop_core import ROOT,MODOS,AULAS,cenario,processar,verificar,resumo,catalogo
 from tooltips import attach,button_help
 BG='#15131d'; SIDE='#1b1825'; CARD='#211e2d'; INSET='#15131d'; TEXT='#f4f0fa'; MUTED='#bdb5cc'; GOLD='#e5c27d'; PURPLE='#ac91e5'; GREEN='#94d6b2'; RED='#ffafad'; LINE='#40364f'
-VERSION='35.0.0'
+VERSION='35.1.0'
 
 def window_limits(root):
     # Leave room for title bar, taskbar and Dock; Tk reports logical pixels.

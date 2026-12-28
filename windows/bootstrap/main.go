@@ -34,7 +34,7 @@ func dialog(s string, flags uintptr) uintptr {
 	return r
 }
 
-const version = "35.0.0"
+const version = "35.1.0"
 const runtimeURL = "https://www.python.org/ftp/python/3.13.13/python-3.13.13-amd64.exe"
 const runtimeHash = "3c9c81d80f91c002ced86d645422d81432c68c7d9b6b0e974768ca2e449a4d00"
 
@@ -191,7 +191,7 @@ func extract(dir string) error {
 	return nil
 }
 func install(root string, silent bool) error {
-	if !silent && dialog("Instalar a Fábrica de Receitas 35.0.0?\nSe necessário, Python e Tcl/Tk serão baixados do site oficial, com verificação SHA-256. Nenhum dado do catálogo será apagado.", 0x24) != 6 {
+	if !silent && dialog("Instalar a Fábrica de Receitas 35.1.0?\nSe necessário, Python e Tcl/Tk serão baixados do site oficial, com verificação SHA-256. Nenhum dado do catálogo será apagado.", 0x24) != 6 {
 		return nil
 	}
 	if e := os.MkdirAll(root, 0755); e != nil {
@@ -200,7 +200,7 @@ func install(root string, silent bool) error {
 	if e := provision(root); e != nil {
 		return e
 	}
-	dst := filepath.Join(root, "app-35.0.0")
+	dst := filepath.Join(root, "app-35.1.0")
 	tmp, e := os.MkdirTemp(root, "instalacao-")
 	if e != nil {
 		return e
@@ -257,7 +257,7 @@ func install(root string, silent bool) error {
 			return e
 		}
 	} else if !silent {
-		dialog("Instalação concluída. A janela do programa será aberta agora.\nPara remover, exclua a pasta app-35.0.0 e o atalho; preserve a pasta dados.", 0x40)
+		dialog("Instalação concluída. A janela do programa será aberta agora.\nPara remover, exclua a pasta app-35.1.0 e o atalho; preserve a pasta dados.", 0x40)
 	}
 	if silent {
 		return nil
@@ -265,7 +265,7 @@ func install(root string, silent bool) error {
 	return launchInstalled(root)
 }
 func launchInstalled(root string) error {
-	target := filepath.Join(root, "app-35.0.0", "FabricaReceitas.exe")
+	target := filepath.Join(root, "app-35.1.0", "FabricaReceitas.exe")
 	cmd := exec.Command(target, "--launch")
 	return cmd.Start()
 }
@@ -309,14 +309,14 @@ func main() {
 	if e == nil {
 		switch arg {
 		case "--verify":
-			e = selfTest(filepath.Join(root, "app-35.0.0"))
+			e = selfTest(filepath.Join(root, "app-35.1.0"))
 		case "--launch":
 			e = launch(root)
 		case "--install-silent":
 			e = install(root, true)
 		case "":
 			self, _ := os.Executable()
-			if strings.EqualFold(filepath.Base(self), "FabricaReceitas.exe") && strings.EqualFold(filepath.Dir(self), filepath.Join(root, "app-35.0.0")) {
+			if strings.EqualFold(filepath.Base(self), "FabricaReceitas.exe") && strings.EqualFold(filepath.Dir(self), filepath.Join(root, "app-35.1.0")) {
 				e = launch(root)
 			} else {
 				e = install(root, false)
