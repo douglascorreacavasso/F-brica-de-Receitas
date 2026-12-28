@@ -23,6 +23,13 @@ try {
   $r=Get-Content $ui -Raw -Encoding UTF8 | ConvertFrom-Json
   if ($r.aulas -ne 12 -or !$r.abertura_operacional -or !$r.catalogo_isolado -or !$r.rascunho_e_resultado_preservados) {throw 'Regressão gráfica'}
   Copy-Item $ui (Join-Path (Resolve-Path dist) 'windows-ui-selftest.json')
+  $cain=Join-Path $dir 'cain-r24-selftest.json'
+  $ct=Start-Process $exe -ArgumentList @('--cain-self-test',('"{0}"' -f $cain)) -PassThru
+  if (!$ct.WaitForExit(120000)) { $ct.Kill(); throw 'QA CAIN R24 excedeu limite em CI' }
+  if ($ct.ExitCode -ne 0 -or !(Test-Path $cain)) { throw 'QA CAIN R24 congelada falhou' }
+  $cr=Get-Content $cain -Raw -Encoding UTF8 | ConvertFrom-Json
+  if (!$cr.ok -or !$cr.frozen -or $cr.report.engine -notlike 'CAIN R24*' -or $cr.report.plans.Count -ne 3 -or $cr.report.training -or $cr.report.neural.samples -ne 2) { throw 'Recibo CAIN R24 congelado divergente' }
+  Copy-Item $cain (Join-Path (Resolve-Path dist) 'cain-r24-selftest.json')
   python scripts/qa_catalog.py check $qa
   if ($LASTEXITCODE -ne 0) {throw 'Dados alterados na instalação'}
   $reinstall=Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=`"$dir`"","/LOG=`"$qa\reinstall.log`"") -PassThru -Wait
