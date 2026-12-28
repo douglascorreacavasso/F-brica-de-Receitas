@@ -1,0 +1,8 @@
+# Fábrica de Receitas 35.1.0 candidato CAIN R24
+Base versão instalada 35.0.0 R22, commit 86dca6e68c5f5175865569d75c0cc21931493353, SHA do executável a0c0f4dc4ab4bdec37322ae1879fed27451de26181bbb94c57bb51709ec17232 confirmado.
+ 
+O botão opcional Explorar com CAIN recebe novo exemplo restrito a planos simbólicos de análise e validação de dados de software (duas categorias sintéticas e operações enumeradas, nenhuma execução externa). O planejador nativo conhecido é executado primeiro, com uma solução de custo 4; só o pedido explícito de mais alternativas invoca CAIN R24. Os novos caminhos sintéticos R24 têm custos 5 e 6. Portanto não há ganho de custo; o conhecido permanece recomendado por custo. O fluxo normal da Fábrica permanece intocado. Cada alternativa tem replay independente, precondições, objetivo, custo, estado completo e resultado confirmado no motor nativo. Não são receitas químicas, biológicas ou físicas. Nenhuma execução automática.
+ 
+MLP real do laboratório CAIN original, adaptador v2 verificado, 8 descritores objetivos (objetivo, precondição, custo, tamanho, repetição, confirmação nativa, efeitos, simulação). Só 2 amostras válidas no teste; cold-start sem treino, inferência ou promoção. Memória própria por projeto no cain_r24/receitas, separado de CAIN R19 e do catálogo nativo. Replay da memória, deduplicação, isolamento e rejeição de snapshot corrompido. Grafo CAIN R17 reconstruído com 8 eventos reais de caminhos validados.
+ 
+QA local: testes unitários 2/2 com diversas contraprovas, GUI nativa por botão em fixture temporária aprovada. Candidato fonte; instalação 35.0.0 preservada, guard de recursos não permite build local agora.

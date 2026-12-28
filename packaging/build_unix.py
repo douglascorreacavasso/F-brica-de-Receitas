@@ -4,7 +4,7 @@ from pathlib import Path
 R=Path(__file__).resolve().parents[1]
 from PIL import Image
 icon=io.BytesIO();Image.open(R/'assets/icone.png').save(icon,format='ICNS')
-plist=plistlib.dumps({'CFBundleIdentifier':'br.com.douglascavasso.fabricareceitas','CFBundleName':'Fábrica de Receitas','CFBundleDisplayName':'Fábrica de Receitas','CFBundleExecutable':'FabricaReceitas','CFBundleIconFile':'Fabrica.icns','CFBundlePackageType':'APPL','CFBundleShortVersionString':'35.0.0','CFBundleVersion':'35.0.0','NSHighResolutionCapable':True})
+plist=plistlib.dumps({'CFBundleIdentifier':'br.com.douglascavasso.fabricareceitas','CFBundleName':'Fábrica de Receitas','CFBundleDisplayName':'Fábrica de Receitas','CFBundleExecutable':'FabricaReceitas','CFBundleIconFile':'Fabrica.icns','CFBundlePackageType':'APPL','CFBundleShortVersionString':'35.1.0','CFBundleVersion':'35.1.0','NSHighResolutionCapable':True})
 for osname in ['Linux','macOS']:
     payload=io.BytesIO()
     with tarfile.open(fileobj=payload,mode='w:gz') as t:

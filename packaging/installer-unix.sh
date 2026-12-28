@@ -2,7 +2,7 @@
 # Fábrica de Receitas — instalador autocontido (payload no final).
 set -eu
 umask 022
-VERSION=35.0.0
+VERSION=35.1.0
 OS=$(uname -s)
 [ "$OS" = "__TARGET_OS__" ] || { echo "Instalador incompatível com $OS." >&2; exit 1; }
 if [ "$OS" = Darwin ]; then
