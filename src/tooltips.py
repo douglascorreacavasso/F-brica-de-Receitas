@@ -2,6 +2,7 @@
 import tkinter as tk
 
 BUTTON_HELP = {
+    'Explorar com CAIN': 'Explora alternativas criativas com validacao nativa e memoria isolada; nao salva no catalogo.',
     'Criar receita': 'Abre a oficina de análise dos 12 motores.',
     'Catálogo local': 'Consulta as receitas que você salvou no computador.',
     'Como funciona?': 'Explica o objetivo do programa e como começar, sem alterar seus dados.',

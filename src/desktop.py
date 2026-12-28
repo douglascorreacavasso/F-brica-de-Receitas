@@ -1,6 +1,7 @@
 """Aplicativo desktop nativo Tk. Nenhum servidor HTTP ou navegador é iniciado."""
 import argparse,ctypes,json,queue,sys,threading,traceback
 from pathlib import Path
+from creative_panel import open_panel
 import tkinter as tk
 from tkinter import ttk,filedialog,messagebox
 from desktop_core import ROOT,MODOS,AULAS,cenario,processar,verificar,resumo,catalogo
@@ -196,6 +197,7 @@ class App:
         self.input.edit_modified(False);self.input.bind('<<Modified>>',self.input_modified)
         b=self.bar(c);self.btn(b,'Exemplo',self.fill_input).pack(side='left');self.btn(b,'Importar JSON',self.import_data).pack(side='left',padx=6);self.btn(b,'Limpar',self.clear_input).pack(side='left')
         self.run_btn=self.btn(c,'Gerar receita  →',self.run_custom,True);self.run_btn.pack(fill='x',pady=(12,0))
+        self.cain_btn=self.btn(c,"Explorar com CAIN",lambda:open_panel(self.root,"receitas"));self.cain_btn.pack(fill="x",pady=(5,0))
         self.status=self.para(c,'Pronto para analisar.',GOLD,10,True)
         self.para(out,'02  /  SAÍDA',GOLD,10,True);self.title(out,'Resultado e evidências');self.para(out,'O resultado é uma receita candidata, com validação e limitações.',MUTED,10)
         result_box=tk.Frame(out,bg=INSET,highlightbackground=LINE,highlightthickness=1);result_box.pack(fill='both',expand=True)
@@ -295,6 +297,9 @@ class App:
 
 
 def main():
+    if len(sys.argv)==3 and sys.argv[1]=="--cain-self-test":
+        from creative_qa import run as cain_qa
+        raise SystemExit(cain_qa("receitas",sys.argv[2]))
     p=argparse.ArgumentParser();p.add_argument('--self-test',metavar='ARQUIVO');p.add_argument('--ui-self-test',metavar='ARQUIVO');args=p.parse_args()
     if args.ui_self_test:
         from desktop_smoke import run_ui
