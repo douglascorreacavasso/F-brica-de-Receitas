@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "version": "35.1.0",
+  "setup_sha": "cefb2174318f7d9b720b9fa53c4fd3028d8452c024b0472dca8481001ccaae8b",
+  "exe_sha": "78a6cf76d15da05f1e33c51c7854a5c025ee3873324d80a29f45b7757e623c3f",
+  "backup_sha": "7fca977623fbf762603a744a1d3ebbb963a17c27062f1bf676b2c795d4377a61",
+  "old_app_files": 1005,
+  "installed_files": 1046,
+  "profile_byte_exact": true,
+  "old_rollback_selftest": true,
+  "no_production_profile_opened": true,
+  "frozen_qa": {
+    "ok": true,
+    "frozen": true,
+    "engine": "CAIN R24 typed software planning",
+    "plans": [
+      {
+        "source": "known native",
+        "cost": 4
+      },
+      {
+        "source": "CAIN R24",
+        "cost": 6
+      },
+      {
+        "source": "CAIN R24",
+        "cost": 5
+      }
+    ],
+    "neural_samples": 2,
+    "training": false,
+    "native_graph_changed": false
+  }
+}
